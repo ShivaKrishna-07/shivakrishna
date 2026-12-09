@@ -4,7 +4,7 @@ function Heading() {
   return (
     <div className={`w-full text-center relative`}>
       <h1 className=" font-bold text-[#26a0a6] text-5xl sm:text-6xl inline-block w-auto mx-auto mb-8 relative">
-        Projects
+        Work
         <Image
         width={10}
         height={10}
@@ -14,8 +14,8 @@ function Heading() {
         />
       </h1>
       <p className="text-fun-gray text-xl sm:text-2xl max-w-3xl m-auto">
-        I've built cool apps and websites using anything from HTML to React.
-        Here are some of my favorite projects over the course of my
+        I've built useful apps and websites from the interface to the systems behind them.
+        Here are a few selected builds from my
         journey.
       </p>
     </div>

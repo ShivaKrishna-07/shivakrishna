@@ -9,7 +9,6 @@ import { type FormiKInputFieldProps } from "@/utility/types";
 export const mailValidationSchema = Yup.object({
   email: Yup.string().email("Invalid email").required("Email required"),
   name: Yup.string().required("Name required"),
-  subject: Yup.string().required("Subject required"),
   message: Yup.string().required("Message required"),
 });
 
@@ -18,19 +17,12 @@ export type ContactFormValues = Yup.InferType<typeof mailValidationSchema>;
 export type FormFields = {
   name: keyof ContactFormValues;
   label: string;
-  type: "text";
+  type: "text" | "email";
   fieldType: "text" | "textarea";
   placeholder: string;
 };
 
 const FormFieldsData: FormFields[] = [
-  {
-    name: "email",
-    label: "Email",
-    type: "text",
-    fieldType: "text",
-    placeholder: "Email",
-  },
   {
     name: "name",
     label: "Name",
@@ -39,11 +31,11 @@ const FormFieldsData: FormFields[] = [
     placeholder: "Name",
   },
   {
-    name: "subject",
-    label: "Subject",
-    type: "text",
+    name: "email",
+    label: "Email",
+    type: "email",
     fieldType: "text",
-    placeholder: "Subject",
+    placeholder: "you@example.com",
   },
   {
     name: "message",
@@ -58,7 +50,6 @@ const initialFormValues: ContactFormValues = {
   email: "",
   name: "",
   message: "",
-  subject: "",
 };
 
 export interface ContactFormProps {
@@ -72,25 +63,22 @@ export default function ContactForm({
   handleSubmit,
 }: ContactFormProps) {
   return (
-    <>
-      <Formik
+    <Formik
         initialValues={initialFormValues}
         validationSchema={mailValidationSchema}
         onSubmit={handleSubmit}
         validateOnChange
       >
-        <Form action="https://formsubmit.co/shivaaaaaa07@gmail.com"  method="POST" className="mt-6 flex flex-col gap-3">
+        <Form className="contact-form-fields">
           {FormFieldsData.map((form) => (
-            <div key={form.name} className="flex flex-col gap-1">
-              <div>
+            <div key={form.name} className={`contact-form-field${form.fieldType === "textarea" ? " contact-form-message" : ""}`}>
                 <label
                   htmlFor={form.name}
-                  className="inline font-medium text-background"
+                  className="contact-form-label"
                 >
                   {form.label}
                 </label>
-              </div>
-              <div className="relative">
+              <div>
                 <Field name={form.name}>
                   {({ field, meta }: FormiKInputFieldProps<string>) =>
                     form.fieldType === "text" ? (
@@ -100,10 +88,12 @@ export default function ContactForm({
                           {...field}
                           type={form.type}
                           placeholder={form.placeholder}
-                          autoComplete="off"
+                          autoComplete={form.name === "email" ? "email" : form.name === "name" ? "name" : "off"}
+                          aria-invalid={Boolean(meta.touched && meta.error)}
+                          aria-describedby={meta.touched && meta.error ? `${form.name}-error` : undefined}
                         />
                         {Boolean(meta.touched && meta.error) && (
-                          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-red-400 md:text-sm">
+                          <span id={`${form.name}-error`} className="contact-field-error">
                             {meta.error}
                           </span>
                         )}
@@ -114,9 +104,12 @@ export default function ContactForm({
                           id={form.name}
                           {...field}
                           placeholder={form.placeholder}
+                          rows={4}
+                          aria-invalid={Boolean(meta.touched && meta.error)}
+                          aria-describedby={meta.touched && meta.error ? `${form.name}-error` : undefined}
                         />
                         {Boolean(meta.touched && meta.error) && (
-                          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-bold text-red-400 md:text-sm">
+                          <span id={`${form.name}-error`} className="contact-field-error">
                             {meta.error}
                           </span>
                         )}
@@ -128,9 +121,9 @@ export default function ContactForm({
             </div>
           ))}
           <button
-            aria-label="send email"
+            aria-label="Send message"
             type="submit"
-            className="mt-4 w-full rounded-full bg-background px-4 py-3 text-center text-lg font-semibold text-accent transition-colors duration-150 hover:bg-background/90 disabled:cursor-not-allowed disabled:bg-background/80"
+            className="contact-submit-button"
             disabled={isSubmitting}
           >
             {isSubmitting ? (
@@ -139,11 +132,10 @@ export default function ContactForm({
                 <span>Sending</span>
               </div>
             ) : (
-              <span>Submit</span>
+              <span>Send message <span aria-hidden="true">↗</span></span>
             )}
           </button>
         </Form>
-      </Formik>
-    </>
+    </Formik>
   );
 }

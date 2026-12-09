@@ -47,7 +47,7 @@ export default function ProjectCard(props: ProjectCardProps) {
             aria-label="Source code" // Added for accessibility
             className="flex items-center gap-1 text-xs underline md:text-sm"
           >
-            <GithubIcon className="h-5 w-5" /> Source code
+            <GithubIcon className="h-5 w-5 text-[#181717] dark:text-white" /> Source code
           </a>
           {props.liveWebsiteHref && (
             <a

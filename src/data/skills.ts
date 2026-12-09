@@ -1,146 +1,102 @@
-import {
-  SiExpress,
-  SiNextdotjs,
-} from "react-icons/si";
-import {
-  FramerMotionIcon,
-  ReactRouterDomIcon,
-} from "@/components/icons";
 import { type SkillsShowcaseProps } from "@/components/skills/skills-showcase";
-
-// Languages
-import HtmlSvg from "../../public/icons/html.svg";
-import CsssSvg from "../..//public/icons/css.svg";
-import CSvg from "../..//public/icons/c.svg";
-import CppSvg from "../..//public/icons/cpp.svg";
-import JavascriptSvg from "../..//public/icons/javascript.svg";
-import TypescriptSvg from "../..//public/icons/typescript.svg";
-
-// Libraries
-import ReactjsSvg from "../..//public/icons/reactjs.svg";
-import ReduxSvg from "../..//public/icons/redux.svg";
-import TailwindcssSvg from "../..//public/icons/tailwindcss.svg";
-import BootstrapSvg from "../..//public/icons/bootstrap.svg";
-import MuiSvg from "../..//public/icons/mui.svg";
-import ViteSvg from "../..//public/icons/vite.svg";
-
-// Backend
-import NodejsSvg from "../..//public/icons/nodejs.svg";
-import MongoDBSvg from "../..//public/icons/mongodb.svg";
-
-// Tools and Tech
-import GitSvg from "../..//public/icons/git.svg";
-import GithubSvg from "../..//public/icons/github.svg";
-import DockerSvg from "../..//public/icons/docker.svg";
-import PostmanSvg from "../..//public/icons/postman.svg";
 
 export const SKILLS_DATA: SkillsShowcaseProps["skills"] = [
   {
+    sectionName: "AI & Automation",
+    skills: [
+      { name: "OpenAI", logo: "/logos/openai.svg" },
+      { name: "Claude Code", logo: "/logos/claude.svg" },
+      { name: "Gemini API", logo: "/logos/gemini.svg" },
+      { name: "LangChain", logo: "/logos/langchain.svg" },
+      { name: "MCP", logo: "/logos/mcp-light.svg" },
+      { name: "LangGraph", logo: "/logos/langgraph.svg" },
+      { name: "Antigravity", logo: "/logos/antigravity.svg" },
+      { name: "Codex", logo: "/logos/codex.svg" },
+      { name: "n8n", logo: "/logos/n8n.svg" },
+      { name: "Seedance", logo: "/logos/bytedance.svg" },
+    ],
+  },
+  {
     sectionName: "Languages",
     skills: [
-      {
-        name: "HTML",
-        icon: HtmlSvg,
-      },
-      {
-        name: "CSS",
-        icon: CsssSvg,
-      },
-      {
-        name: "Javascript",
-        icon: JavascriptSvg,
-      },
-      {
-        name: "Typescript",
-        icon: TypescriptSvg,
-      },
-      {
-        name: "C",
-        icon: CSvg,
-      },
-      {
-        name: "C++",
-        icon: CppSvg,
-      },
+      { name: "TypeScript", logo: "/icons/typescript.svg" },
+      { name: "JavaScript", logo: "/icons/javascript.svg" },
+      { name: "Python", logo: "/icons/python.svg" },
+      { name: "Java", logo: "/icons/java.svg" },
+      { name: "HTML", logo: "/icons/html.svg" },
+      { name: "CSS", logo: "/icons/css.svg" },
+      { name: "C++", logo: "/icons/cpp.svg" },
+      { name: "C", logo: "/icons/c.svg" },
     ],
   },
   {
-    sectionName: "Libraries and Frameworks",
+    sectionName: "Frontend & Mobile",
     skills: [
-      {
-        name: "Reactjs",
-        icon: ReactjsSvg,
-      },
-      {
-        name: "Nextjs",
-        icon: SiNextdotjs,
-      },
-      {
-        name: "React Router Dom",
-        icon: ReactRouterDomIcon,
-      },
-      {
-        name: "Redux",
-        icon: ReduxSvg,
-      },
-      {
-        name: "Tailwindcss",
-        icon: TailwindcssSvg,
-      },
-      {
-        name: "MUI",
-        icon: MuiSvg,
-      },
-      {
-        name: "Bootstrap",
-        icon: BootstrapSvg,
-      },
-      {
-        name: "Framer motion",
-        icon: FramerMotionIcon,
-      },
-      {
-        name: "Vite",
-        icon: ViteSvg,
-      },
+      { name: "React", logo: "/icons/reactjs.svg" },
+      { name: "Next.js", logo: "/logos/nextdotjs.svg" },
+      { name: "Tailwind CSS", logo: "/icons/tailwindcss.svg" },
+      { name: "React Router", logo: "/logos/reactrouter.svg" },
+      { name: "Redux", logo: "/icons/redux.svg" },
+      { name: "React Native", logo: "/icons/reactjs.svg" },
+      { name: "Expo", logo: "/logos/expo-light.svg" },
+      { name: "Vite", logo: "/icons/vite.svg" },
+      { name: "Framer Motion", logo: "/logos/framer.svg" },
+      { name: "MUI", logo: "/icons/mui.svg" },
+      { name: "Bootstrap", logo: "/icons/bootstrap.svg" },
     ],
   },
   {
-    sectionName: "Backend and Databases",
+    sectionName: "Backend, APIs & Realtime",
     skills: [
-      {
-        name: "Nodejs",
-        icon: NodejsSvg,
-      },
-      {
-        name: "Express",
-        icon: SiExpress,
-      },
-      {
-        name: "MongoDB",
-        icon: MongoDBSvg,
-      },
+      { name: "Node.js", logo: "/icons/nodejs.svg" },
+      { name: "Express", logo: "/logos/express.svg" },
+      { name: "FastAPI", logo: "/logos/fastapi.svg" },
+      { name: "Django", logo: "/logos/django-light.svg" },
+      { name: "Socket.IO", logo: "/logos/socketio.svg" },
+      { name: "WebRTC", logo: "/logos/webrtc.svg" },
+      { name: "Cloudinary", logo: "/logos/cloudinary.svg" },
+      { name: "Meta Marketing API", logo: "/logos/meta.svg" },
+      { name: "WhatsApp Business API", logo: "/logos/whatsapp.svg" },
     ],
   },
   {
-    sectionName: "Tools and Technologies",
+    sectionName: "Databases & Messaging",
     skills: [
-      {
-        name: "Git",
-        icon: GitSvg,
-      },
-      {
-        name: "Github",
-        icon: GithubSvg,
-      },
-      {
-        name: "Docker",
-        icon: DockerSvg,
-      },
-      {
-        name: "Postman",
-        icon: PostmanSvg,
-      },
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "MySQL", logo: "/logos/mysql.svg" },
+      { name: "Redis", logo: "/logos/redis.svg" },
+      { name: "MongoDB", logo: "/icons/mongodb.svg" },
+      { name: "Firebase", logo: "/logos/firebase.svg" },
+      { name: "Supabase", logo: "/logos/supabase.svg" },
+      { name: "Prisma ORM", logo: "/logos/prisma.svg" },
+      { name: "pgvector", logo: "/logos/postgresql.svg" },
+      { name: "Upstash QStash", logo: "/logos/upstash.svg" },
+    ],
+  },
+  {
+    sectionName: "Cloud & DevOps",
+    skills: [
+      { name: "AWS", logo: "/logos/aws.svg" },
+      { name: "Docker", logo: "/icons/docker.svg" },
+      { name: "Amazon S3", logo: "/logos/aws-s3.svg" },
+      { name: "Amazon EC2", logo: "/logos/aws-ec2.svg" },
+      { name: "AWS Lambda", logo: "/logos/aws-lambda.svg" },
+      { name: "Amazon SQS", logo: "/logos/aws-sqs.svg" },
+      { name: "Amazon SNS", logo: "/logos/aws-sns.svg" },
+      { name: "Google Cloud", logo: "/logos/googlecloud.svg" },
+      { name: "Cloudflare", logo: "/logos/cloudflare.svg" },
+      { name: "Vercel", logo: "/logos/vercel.svg" },
+    ],
+  },
+  {
+    sectionName: "Developer Tools",
+    skills: [
+      { name: "VS Code", logo: "/icons/vscode.svg" },
+      { name: "Git", logo: "/icons/git.svg" },
+      { name: "GitHub", logo: "/logos/github.svg" },
+      { name: "Cursor", logo: "/logos/cursor-light.svg" },
+      { name: "Figma", logo: "/logos/figma.svg" },
+      { name: "Postman", logo: "/icons/postman.svg" },
     ],
   },
 ];

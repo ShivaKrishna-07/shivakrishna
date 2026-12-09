@@ -1,53 +1,49 @@
+import Image from "next/image";
 
-"use client"
-
-import { AnimatePresence } from "framer-motion";
-
-import SkillPill, {
-  type SkillPillProps,
-} from "@/components/skills/skills-pill";
-import FadeRight from "@/animation/fade-right";
-import { useDebounceValue, useScreenBreakpoint } from "@/hooks/useScreenBreakpoint";
+export interface SkillCardData {
+  name: string;
+  logo: string;
+}
 
 export interface SkillsShowcaseProps {
   skills: {
     sectionName: string;
-    skills: SkillPillProps[];
+    skills: SkillCardData[];
   }[];
 }
 
-
 export default function SkillsShowcase({ skills }: SkillsShowcaseProps) {
-  const isMobile = useScreenBreakpoint(640);
-  const isMobileDebonced = useDebounceValue(isMobile, 600);
   return (
-    <section className="overflow-hidden px-6 py-32 sm:px-14 md:px-20">
-      <div className="relative mx-auto max-w-7xl">
-        <h2 className="text-xl font-semibold text-accent sm:text-4xl">
-          Skills
-        </h2>
-        {skills.map((section) => (
-          <AnimatePresence key={section.sectionName}>
-            <div className="mt-4">
-              <span className="text-xs font-semibold text-foreground sm:text-sm">
-                {section.sectionName}
-              </span>
-              <div className="mt-2 flex flex-wrap gap-4 text-xl text-accent-foreground">
-                {section.skills.map((pill, index) => (
-                  <FadeRight
-                    key={`lang-${index}`}
-                    duration={0.4}
-                    delay={0.1 + index * 0.1}
-                    whileInView={!isMobileDebonced}
-                    className="-z-20"
-                  >
-                    <SkillPill {...pill} />
-                  </FadeRight>
+    <section id="skills" className="skills-section">
+      <div className="skills-content">
+        <header className="skills-heading">
+          <div>
+            <p className="skills-kicker">Tools I reach for</p>
+            <h2>Skills &amp; technologies</h2>
+          </div>
+          <p className="skills-heading-note">
+            A practical toolkit for building polished products, from interface to infrastructure.
+          </p>
+        </header>
+
+        <div className="skills-categories">
+          {skills.map((category) => (
+            <section className="skills-category-card" key={category.sectionName} aria-label={category.sectionName}>
+              <div className="skills-category-heading">
+                <h3>{category.sectionName}</h3>
+                <span>{String(category.skills.length).padStart(2, "0")} tools</span>
+              </div>
+              <div className="skills-card-grid">
+                {category.skills.map(({ name, logo }) => (
+                  <div className="skill-item" key={name}>
+                    <Image src={logo} width={28} height={28} alt="" aria-hidden="true" />
+                    <span>{name}</span>
+                  </div>
                 ))}
               </div>
-            </div>
-          </AnimatePresence>
-        ))}
+            </section>
+          ))}
+        </div>
       </div>
     </section>
   );

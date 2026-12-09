@@ -1,43 +1,5 @@
-"use client"
-
-import { RefObject, useRef } from "react";
 import Link from "next/link";
-
-import { motion, useScroll } from "framer-motion";
-
-export interface EducationListIconProps {
-  iconRef: RefObject<HTMLElement>;
-}
-
-function ShowCaseLiIcon(props: EducationListIconProps) {
-  const { scrollYProgress } = useScroll({
-    target: props.iconRef,
-    offset: ["center end", "center center"],
-    layoutEffect: false,
-  });
-  return (
-    <figure className="absolute left-0 stroke-zinc-900">
-      <svg width="75" height="75" viewBox="0 0 100 100">
-        <circle
-          cx="50"
-          cy="27"
-          r="20"
-          className="fill-none stroke-accent stroke-1"
-        />
-        <motion.circle
-          style={{
-            pathLength: scrollYProgress,
-          }}
-          cx="50"
-          cy="27"
-          r="20"
-          className="fill-zinc-100 stroke-[5px] dark:fill-zinc-900 dark:stroke-zinc-100"
-        />
-        <circle cx="50" cy="27" r="10" className="fill-accent stroke-1" />
-      </svg>
-    </figure>
-  );
-}
+import { ArrowUpRight, BookOpen, CalendarDays, GraduationCap, MapPin } from "lucide-react";
 
 export interface EducationShowcaseListItemProps {
   title: string;
@@ -48,50 +10,32 @@ export interface EducationShowcaseListItemProps {
   date: string;
   location: string;
   description?: string;
-  highlights?: string[];
+  grade?: string;
 }
 
-export default function EducationShowcaseListItem(
-  props: EducationShowcaseListItemProps,
-) {
-  const ref = useRef(null);
+export default function EducationShowcaseListItem({
+  title,
+  organisation,
+  date,
+  location,
+  description,
+  grade,
+}: EducationShowcaseListItemProps) {
   return (
-    <li ref={ref} className="mx-auto mb-14 flex w-[60%] flex-col gap-1">
-      <ShowCaseLiIcon iconRef={ref} />
-      <motion.div
-        initial={{ y: 50 }}
-        whileInView={{ y: 0 }}
-        transition={{
-          type: "spring",
-          duration: 0.4,
-        }}
-      >
-        <h3 className="text-base font-bold text-foreground sm:text-xl md:text-2xl">
-          {props.title}{" "}
-          {props.organisation.href && <Link
-            href={props.organisation.href}
-            className="cursor-pointer text-accent"
-            target="_blank"
-            rel="nofollow"
-          >
-            @{props.organisation.name}
-          </Link>}
-        </h3>
-        <span className="text-sm font-medium text-foreground xs:text-base">
-          {props.date} | {props.location}
-        </span>
-        {props.highlights ? (
-          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm font-medium text-muted-foreground xs:text-base">
-            {props.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
-        ) : (
-          <p className="text-sm font-medium text-muted-foreground xs:text-base">
-            {props.description}
-          </p>
-        )}
-      </motion.div>
-    </li>
+    <article className="education-card">
+      <span className="education-icon"><GraduationCap size={22} strokeWidth={1.8} /></span>
+      <div className="education-copy">
+        <h3>{title}</h3>
+        <Link href={organisation.href} target="_blank" rel="noopener noreferrer" className="education-institution">
+          {organisation.name}<ArrowUpRight size={14} />
+        </Link>
+        <div className="education-facts" aria-label="Education details">
+          <span><CalendarDays size={13} aria-hidden="true" />{date}</span>
+          <span><MapPin size={13} aria-hidden="true" />{location}</span>
+          {description ? <span><BookOpen size={13} aria-hidden="true" />{description}</span> : null}
+        </div>
+      </div>
+      {grade ? <strong className="education-grade">{grade}</strong> : null}
+    </article>
   );
 }

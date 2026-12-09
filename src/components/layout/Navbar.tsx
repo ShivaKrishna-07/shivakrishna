@@ -1,16 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-
-import { AnimatePresence, motion } from "framer-motion";
-
-import MenuLogo from "@/components/utility/menu-button";
-import ThemeSwitch from "@/components/utility/theme-switch";
-import MobileMenu from "@/components/utility/mobile-menu";
-import { classNames } from "@/utility/classNames";
-import { Code2 } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 export type NavbarRoute = {
   title: string;
@@ -23,77 +15,96 @@ export interface NavbarProps {
   routes: NavbarRoutes;
 }
 
-export default function Navbar(props: NavbarProps) {
-  const pathName = usePathname();
+export default function Navbar({ routes }: NavbarProps) {
+  const [activeHref, setActiveHref] = useState("#home");
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  useEffect(() => {
+    const sectionIds = routes.map(({ href }) => href.replace(/^#/, ""));
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.35;
+      const sections = sectionIds
+        .map((id) => document.getElementById(id))
+        .filter((section): section is HTMLElement => section !== null);
+      const current = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= marker && bounds.bottom > marker;
+      });
+      const fallback = [...sections].reverse().find((section) => section.getBoundingClientRect().top <= marker);
+      const nextId = (current ?? fallback)?.id ?? sectionIds[0];
+      setActiveHref(`#${nextId}`);
+    };
 
-  const toggleModal = () => {
-    setIsModalOpen((prev) => !prev);
-  };
+    const syncFromHash = () => {
+      const validHash = routes.some(({ href }) => href === window.location.hash);
+      if (validHash) setActiveHref(window.location.hash);
+      requestAnimationFrame(updateActiveSection);
+    };
+
+    syncFromHash();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+    window.addEventListener("hashchange", syncFromHash);
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+      window.removeEventListener("hashchange", syncFromHash);
+    };
+  }, [routes]);
 
   return (
-    <header className="sticky top-0 z-50 mt-2 px-6 py-8 sm:px-14 md:px-20">
-      <div className="mx-auto flex items-center justify-between lg:max-w-7xl">
-        <Link
-          href="/"
-          className="drop-shadow-teralight flex items-center justify-center"
-          aria-label="Return to home page"
-        >
-          <div className="relative h-12 w-12 sm:h-14 sm:w-14">
-            <Code2 className="text-[#26a0a6] font-extrabold size-12" />
-          </div>
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link className="site-wordmark" href="#home" aria-label="Shiva Krishna, home">
+          <span className="site-wordmark-mark" aria-hidden="true">
+            <Image src="/brand-mark.svg" width={30} height={30} alt="" />
+          </span>
+          <span className="site-wordmark-name"><b>Shiva</b><em>Krishna</em></span>
         </Link>
-        <nav className="hidden items-center gap-2 rounded-full px-2 py-2 shadow-md ring-1 ring-zinc-200 backdrop-blur-md dark:ring-accent/50 md:flex">
-          <ul className="flex gap-2 text-sm font-medium">
-            {props.routes.map((_link, index) => {
-              return (
-                <li
-                  key={index}
-                  className="my-3 transition-transform duration-100 hover:scale-[1.1]"
+        <nav className="site-navigation" aria-label="Main navigation">
+          <ul>
+            {routes.map((route) => (
+              <li key={route.href}>
+                <Link
+                  href={route.href}
+                  className={`site-navigation-link${activeHref === route.href ? " is-active" : ""}`}
+                  aria-current={activeHref === route.href ? "location" : undefined}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setActiveHref(route.href);
+                    if (window.location.hash !== route.href) {
+                      window.history.pushState(null, "", route.href);
+                    }
+                    const targetId = route.href.replace(/^#/, "");
+                    if (targetId === "home") {
+                      window.scrollTo({ top: 0, behavior: "smooth" });
+                    } else {
+                      document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    }
+                  }}
                 >
-                  <Link
-                    href={_link.href}
-                    className={classNames(
-                      pathName === _link.href
-                        ? "font-semibold text-background dark:hover:text-foreground"
-                        : "text-foreground",
-                      "group relative mx-3 rounded-full px-3 py-2 transition-colors duration-200"
-                    )}
-                  >
-                    {_link.href === pathName && (
-                      <motion.span
-                        layoutId="tab-pill"
-                        animate={{
-                          transition: {
-                            x: {
-                              type: "spring",
-                              stiffness: 300,
-                              damping: 30,
-                            },
-                          },
-                        }}
-                        className="absolute inset-0 -z-10 rounded-full bg-accent group-hover:bg-accent/80"
-                      ></motion.span>
-                    )}
-                    {_link.title}
-                  </Link>
-                </li>
-              );
-            })}
+                  {route.title}
+                </Link>
+              </li>
+            ))}
           </ul>
-          <ThemeSwitch />
         </nav>
-        <AnimatePresence>
-          <MenuLogo open={isModalOpen} toggle={toggleModal} />
-        </AnimatePresence>
+        <div className="site-header-actions" aria-label="Quick links">
+          <a
+            className="site-header-resume"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Resume <span aria-hidden="true">↗</span>
+          </a>
+          <a className="site-header-social" href="https://github.com/ShivaKrishna-07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+            <Image src="/logos/github.svg" width={20} height={20} alt="" />
+          </a>
+          <a className="site-header-social" href="https://www.linkedin.com/in/shivaaa07/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+            <Image src="/logos/linkedin.svg" width={20} height={20} alt="" />
+          </a>
+        </div>
       </div>
-
-      <MobileMenu
-        routes={props.routes}
-        openMenu={isModalOpen}
-        setOpenMenu={setIsModalOpen}
-      />
     </header>
   );
 }

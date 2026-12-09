@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A0B0D"/>
+      <stop offset="1" stop-color="#101819"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 330 -440 0 1020 120)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#27A5A8" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#27A5A8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" rx="0" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="72" y="70" width="54" height="54" rx="16" fill="#15191A" stroke="#293234"/>
+  <path d="M87 97h9m6 0 9-10m-9 10 9 10" stroke="#F4F4F2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="84" cy="97" r="3.5" fill="#F4F4F2"/>
+  <circle cx="101" cy="97" r="4" fill="#27A5A8"/>
+  <circle cx="114" cy="84" r="3.5" fill="#F4F4F2"/>
+  <circle cx="114" cy="110" r="3.5" fill="#F4F4F2"/>
+  <text x="148" y="106" fill="#F4F4F2" font-family="Arial, sans-serif" font-size="24" font-weight="700">SHIVA KRISHNA</text>
+  <text x="74" y="270" fill="#F4F4F2" font-family="Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="-3">Software Engineer</text>
+  <text x="74" y="360" fill="#27A5A8" font-family="Arial, sans-serif" font-size="70" font-weight="700" letter-spacing="-3">Building AI products.</text>
+  <text x="78" y="426" fill="#B6B9BC" font-family="Arial, sans-serif" font-size="25">AI agents &amp; automation · Full-stack products · Scalable backends</text>
+  <path d="M78 510h1044" stroke="#2B3435"/>
+  <text x="78" y="558" fill="#899295" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">PORTFOLIO · ENGINEERING · AI</text>
+  <text x="1122" y="558" fill="#27A5A8" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="end">shivakrishna.vercel.app</text>
+</svg>

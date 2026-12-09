@@ -1,7 +1,5 @@
 import Link from "next/link";
-import React from "react";
 import { footer } from "@/data/footer";
-import { GithubIcon } from "../icons";
 import Image from "next/image";
 
 function Footer() {
@@ -24,25 +22,32 @@ function Footer() {
                       {item.leavesWebsite ? (
                         <a
                           href={item.link}
-                          target="_blank"
+                          target={item.link.startsWith("http") ? "_blank" : undefined}
+                          rel={item.link.startsWith("http") ? "noopener noreferrer" : undefined}
                           className="items-center flex "
                         >
-                          {item.icon && (
-                            <span className="pr-2 -mb-1">
-                              <item.icon className="text-accent w-[20px] transition-colors duration-150 hover:text-accent-foreground" />
+                          {item.logo && (
+                            <span className="footer-brand-logo">
+                              <Image
+                                src={item.logo}
+                                alt=""
+                                width={20}
+                                height={20}
+                                className={item.logo.endsWith("/x.svg") ? "footer-social-image-x" : undefined}
+                              />
                             </span>
                           )}
                           {item.name}
                         </a>
                       ) : (
                         <Link href={item.link} className="items-center flex">
-                          {item.icon && (
-                            <span className="pr-2 -mb-1">
-                              <item.icon className="text-accent  w-[18px] transition-colors duration-150 hover:text-accent-foreground" />
+                          {item.logo && (
+                            <span className="footer-brand-logo">
+                              <Image src={item.logo} alt="" width={20} height={20} />
                             </span>
                           )}
                           <p className="whitespace-nowrap">{item.name}</p>
-                          
+
                         </Link>
                       )}
                     </div>
@@ -102,17 +107,6 @@ function Footer() {
             . All rights reserved.
           </div>
         </div>
-      </div>
-      <div className="mt-8 text-center sm:text-right sm:-mt-12">
-        <a
-          className="w-auto inline-flex items-center sm:w-auto font-bold flex-shrink text-xs border border-fun-pink px-4 py-2 rounded-xl text-fun-pink cursor-pointer "
-          href="https://github.com/ShivaKrishna-07/shivakrishna"
-          target="_blank"
-          rel="nooreferrer"
-        >
-          <GithubIcon className="text-accent w-[18px] transition-colors duration-150 hover:text-accent-foreground" />
-          <span className="ml-2">View Source Code </span>
-        </a>
       </div>
     </footer>
   );

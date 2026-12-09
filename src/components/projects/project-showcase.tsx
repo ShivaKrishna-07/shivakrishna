@@ -1,38 +1,404 @@
-"use client"
-import Link from "next/link";
+"use client";
 
-import { ArrowTopRight } from "@/components/icons";
-import { PROJECTS_CARD } from "@/data/projects";
-import ProjectCard from "./project-card";
+import Image from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+} from "framer-motion";
+import {
+  ArrowUpRight,
+  Check,
+  Maximize2,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+  X,
+} from "lucide-react";
+import {
+  type CSSProperties,
+  type ChangeEvent,
+  type KeyboardEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 
-export default function ProjectShowcase() {
+import { FEATURED_PROJECTS } from "@/data/projects";
+
+function formatTime(time: number) {
+  if (!Number.isFinite(time)) return "0:00";
+  const minutes = Math.floor(time / 60);
+  const seconds = Math.floor(time % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
+function ProjectDemoModal({
+  project,
+  onClose,
+}: {
+  project: (typeof FEATURED_PROJECTS)[number];
+  onClose: () => void;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const togglePlayback = useCallback(async () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      try {
+        await video.play();
+      } catch {
+        setPlaying(false);
+      }
+    } else {
+      video.pause();
+    }
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === " " && event.target === document.body) {
+        event.preventDefault();
+        void togglePlayback();
+      }
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose, togglePlayback]);
+
+  const toggleMute = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !muted;
+    setMuted(!muted);
+  };
+
+  const seek = (event: ChangeEvent<HTMLInputElement>) => {
+    const nextTime = Number(event.target.value);
+    if (videoRef.current) videoRef.current.currentTime = nextTime;
+    setTime(nextTime);
+  };
+
+  const toggleFullscreen = async () => {
+    if (!frameRef.current) return;
+    if (document.fullscreenElement) {
+      await document.exitFullscreen();
+    } else {
+      await frameRef.current.requestFullscreen();
+    }
+  };
+
+  const close = () => {
+    videoRef.current?.pause();
+    onClose();
+  };
+
+  const progress = duration ? (time / duration) * 100 : 0;
 
   return (
-    <section className="overflow-hidden px-6 py-2 sm:px-14 md:px-20">
-      <div className="relative mx-auto max-w-7xl">
-        <h2 className="text-xl font-semibold text-accent sm:text-3xl">
-          My projects
-        </h2>
-
-        <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-10 lg:grid-cols-2">
-          {PROJECTS_CARD.slice(0, 2).map((card, index) => (
-            <ProjectCard key={index} {...card} />
-          ))}
+    <motion.div
+      className="film-backdrop"
+      role="presentation"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
+    >
+      <motion.div
+        className="film-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="demo-title"
+        initial={{ opacity: 0, y: 16, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 10, scale: 0.99 }}
+        transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="film-dialog-head">
+          <div className="film-heading-brand">
+            <Image src={project.logo} alt="" width={30} height={30} />
+            <div>
+              <p className="film-overline">PRODUCT DEMO</p>
+              <h2 id="demo-title">{project.name}</h2>
+            </div>
+          </div>
+          <div className="film-dialog-actions">
+            <a className="action-button action-button-secondary film-live-link" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              Visit product <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
+            <button className="film-close" type="button" onClick={close} aria-label="Close video">
+              <X size={19} />
+            </button>
+          </div>
         </div>
 
-        <Link
-          href="/projects"
-          className="group relative flex max-w-max items-center gap-4 text-base font-semibold my-8 sm:text-lg md:text-xl"
-        >
-          <div className="relative max-w-max">
-            <span className="text-accent">See more projects</span>
-            <span className="absolute -bottom-1 left-0 h-[2px] w-0 origin-left rounded-lg bg-accent transition-[width] duration-300 group-hover:w-full"></span>
+        <div className="film-player" ref={frameRef}>
+          <video
+            key={project.id}
+            ref={videoRef}
+            className="film-video"
+            src={project.videoUrl}
+            poster={project.screenshots[0].src}
+            autoPlay
+            muted={muted}
+            playsInline
+            preload="auto"
+            onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+            onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
+            onClick={() => void togglePlayback()}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onEnded={() => setPlaying(false)}
+          />
+          {!playing && (
+            <button
+              className="film-center-play"
+              type="button"
+              aria-label="Play product demo"
+              onClick={() => void togglePlayback()}
+            >
+              <Play size={24} fill="currentColor" />
+            </button>
+          )}
+          <div className="film-controls">
+            <input
+              aria-label="Video position"
+              className="film-scrubber"
+              type="range"
+              min={0}
+              max={duration || 100}
+              step={0.1}
+              value={Math.min(time, duration || 100)}
+              onChange={seek}
+              style={{ "--film-progress": `${progress}%` } as CSSProperties}
+            />
+            <div className="film-control-row">
+              <div className="film-controls-left">
+                <button type="button" className="film-control-button" onClick={() => void togglePlayback()} aria-label={playing ? "Pause video" : "Play video"}>
+                  {playing ? <Pause size={19} fill="currentColor" /> : <Play size={19} fill="currentColor" />}
+                </button>
+                <button type="button" className="film-control-button" onClick={toggleMute} aria-label={muted ? "Unmute video" : "Mute video"}>
+                  {muted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+                </button>
+                <span className="film-time">{formatTime(time)} <span>/</span> {formatTime(duration)}</span>
+              </div>
+              <button type="button" className="film-control-button" onClick={() => void toggleFullscreen()} aria-label="Toggle fullscreen">
+                <Maximize2 size={18} />
+              </button>
+            </div>
           </div>
-          <div className="h-8 w-8">
-            <ArrowTopRight className="rotate-45 text-accent transition-transform duration-300 group-hover:rotate-0 group-hover:scale-[1.1]" />
+        </div>
+        <p className="film-dialog-caption">A closer look at the product in use.</p>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[number] }) {
+  const frameRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsNearViewport(entry.isIntersecting),
+      { rootMargin: "120px 0px", threshold: 0.05 },
+    );
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!isNearViewport || reduceMotion) {
+      video.pause();
+      return;
+    }
+    void video.play().catch(() => undefined);
+    return () => video.pause();
+  }, [isNearViewport, reduceMotion, project.id]);
+
+  return (
+    <div className="project-video-stage" ref={frameRef}>
+      <Image
+        className="project-video-poster"
+        src={project.screenshots[0].src}
+        alt={project.screenshots[0].alt}
+        fill
+        sizes="(max-width: 760px) 100vw, 62vw"
+      />
+      <video
+        ref={videoRef}
+        className={`project-preview-video${videoReady ? " is-ready" : ""}`}
+        src={isNearViewport ? project.previewUrl : undefined}
+        autoPlay={isNearViewport && !reduceMotion}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-label={`${project.name} product preview`}
+        onLoadedData={() => setVideoReady(true)}
+      />
+    </div>
+  );
+}
+
+export default function ProjectShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const project = FEATURED_PROJECTS[activeIndex];
+
+  const selectProject = (index: number) => {
+    setActiveIndex(index);
+  };
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      nextIndex = (index + 1) % FEATURED_PROJECTS.length;
+    } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      nextIndex = (index - 1 + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    selectProject(nextIndex);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
+  return (
+    <section id="work" className="project-section scroll-mt-28 px-6 py-24 sm:px-14 md:px-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="project-section-heading">
+          <div>
+            <p className="project-kicker">SELECTED WORK</p>
+            <h2>Built to solve <em>real problems.</em></h2>
           </div>
-        </Link>
+        </div>
+
+        <div className="project-workbench">
+          <aside className="project-rail" aria-label="Selected work">
+            <div className="project-rail-top">
+              <span>WORK INDEX</span>
+              <span>04</span>
+            </div>
+            <div className="project-tabs" role="tablist" aria-label="Select a featured build" aria-orientation="vertical">
+              {FEATURED_PROJECTS.map((item, index) => (
+                <button
+                  key={item.id}
+                  ref={(node) => { tabRefs.current[index] = node; }}
+                  id={`project-tab-${item.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeIndex === index}
+                  aria-controls="project-panel"
+                  tabIndex={activeIndex === index ? 0 : -1}
+                  className={`project-tab${activeIndex === index ? " is-active" : ""}`}
+                  onClick={() => selectProject(index)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                >
+                  <span className="project-tab-index">0{index + 1}</span>
+                  <Image src={item.logo} alt="" width={32} height={32} className="project-tab-logo" />
+                  <span className="project-tab-labels">
+                    <strong>{item.name}</strong>
+                    <small>{item.category}</small>
+                  </span>
+                  <ArrowUpRight className="project-tab-arrow" size={17} aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </aside>
+
+          <div
+            key={project.id}
+            className="project-panel"
+            id="project-panel"
+            role="tabpanel"
+            aria-labelledby={`project-tab-${project.id}`}
+            tabIndex={0}
+          >
+            <div className="project-preview-column">
+              <div className="project-preview">
+                <div className="project-preview-toolbar">
+                  <div className="preview-window-dots" aria-hidden="true"><i /><i /><i /></div>
+                  <span className="preview-window-title">
+                    <Image src={project.logo} alt="" width={19} height={19} />
+                    <span>{project.name}</span>
+                  </span>
+                </div>
+                <ProjectVideoPreview key={project.id} project={project} />
+              </div>
+
+              <div className="project-action-row">
+                <a className="action-button action-button-primary hero-primary-action project-action project-action-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  Visit product <ArrowUpRight size={17} />
+                </a>
+                <button className="action-button action-button-secondary project-action project-action-secondary" type="button" onClick={() => setDemoOpen(true)}>
+                  <Play size={15} fill="currentColor" /> Watch demo
+                </button>
+              </div>
+            </div>
+
+            <div className="project-details">
+              <div className="project-detail-heading">
+                <div className="project-name-lockup">
+                  <Image src={project.logo} alt={`${project.name} logo`} width={38} height={38} className="project-detail-logo" />
+                  <div>
+                    <h3>{project.name}</h3>
+                  </div>
+                </div>
+                <p className="project-short">{project.short}</p>
+              </div>
+
+              <div className="project-detail-body">
+                <div className="project-description-block">
+                  <p>{project.description}</p>
+                  <div className="project-signals" aria-label="Build details">
+                    {project.signals.map((signal) => <span key={signal}>{signal}</span>)}
+                  </div>
+                </div>
+                <ul className="project-highlights">
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}><span><Check size={13} strokeWidth={2.6} /></span>{highlight}</li>
+                  ))}
+                </ul>
+              </div>
+
+            </div>
+          </div>
+        </div>
       </div>
+
+      <AnimatePresence>
+        {demoOpen && <ProjectDemoModal key={project.id} project={project} onClose={() => setDemoOpen(false)} />}
+      </AnimatePresence>
     </section>
   );
 }

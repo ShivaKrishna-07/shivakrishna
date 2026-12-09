@@ -1,18 +1,9 @@
-import { GithubIcon, LinkedinIcon } from "@/components/icons";
-import { HiMail } from "react-icons/hi";
-import { FaLocationDot } from "react-icons/fa6";
-import { IoIosArrowDroprightCircle } from "react-icons/io";
-
-import { FC, SVGProps } from "react";
-import { SiX } from "react-icons/si";
-// import ContactButton from "@/components/contact-form/contact-button";
-
 type FooterCol = {
   title: string;
   links: {
     name: string;
     link: string;
-    icon?: FC<SVGProps<SVGSVGElement>>;
+    logo?: string;
     leavesWebsite: boolean;
   }[];
 };
@@ -24,24 +15,31 @@ type Footer = {
 export const footer: Footer = {
   columns: [
     {
-      title: "Pages",
+      title: "On this page",
       links: [
         {
           name: "Home",
-          icon:IoIosArrowDroprightCircle,
-          link: "/",
+          link: "#home",
           leavesWebsite: false,
         },
         {
-          name: "About",
-          icon:IoIosArrowDroprightCircle,
-          link: "/about",
+          name: "Experience",
+          link: "#experience",
           leavesWebsite: false,
         },
         {
-          name: "Projects",
-          icon:IoIosArrowDroprightCircle,
-          link: "/projects",
+          name: "Work",
+          link: "#work",
+          leavesWebsite: false,
+        },
+        {
+          name: "Skills",
+          link: "#skills",
+          leavesWebsite: false,
+        },
+        {
+          name: "Contact",
+          link: "#contact",
           leavesWebsite: false,
         },
       ],
@@ -52,19 +50,31 @@ export const footer: Footer = {
         {
           name: "GitHub",
           link: "https://github.com/ShivaKrishna-07",
-          icon: GithubIcon,
+          logo: "/logos/github.svg",
           leavesWebsite: true,
         },
         {
           name: "LinkedIn",
           link: "https://www.linkedin.com/in/shivaaa07/",
-          icon: LinkedinIcon,
+          logo: "/logos/linkedin.svg",
+          leavesWebsite: true,
+        },
+        {
+          name: "LeetCode",
+          link: "https://leetcode.com/u/shiva__7/",
+          logo: "/logos/leetcode-official.svg",
+          leavesWebsite: true,
+        },
+        {
+          name: "GeeksforGeeks",
+          link: "https://www.geeksforgeeks.org/user/shiva__07/",
+          logo: "/logos/geeksforgeeks.svg",
           leavesWebsite: true,
         },
         {
           name: "X",
           link: "https://x.com/shiva_123_",
-          icon: SiX,
+          logo: "/logos/x.svg",
           leavesWebsite: true,
         },
       ],
@@ -74,22 +84,14 @@ export const footer: Footer = {
       links: [
         {
           name: "shivakrishna6032@gmail.com",
-          link: "#footer",
-          icon: HiMail,
-          leavesWebsite: false,
+          link: "mailto:shivakrishna6032@gmail.com",
+          leavesWebsite: true,
         },
         {
           name: "Hyderabad, India-500043",
-          link: "#footer",
-          icon: FaLocationDot,
+          link: "#contact",
           leavesWebsite: false,
         },
-        // {
-        //   name: "",
-        //   link: "#footer",
-        //   icon: ContactButton,
-        //   leavesWebsite: false,
-        // },
       ],
     },
   ],

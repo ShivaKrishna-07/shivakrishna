@@ -1,0 +1,128 @@
+"use client";
+
+import Image from "next/image";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Check } from "lucide-react";
+import { type KeyboardEvent, useRef, useState } from "react";
+
+import { EXPERIENCE } from "@/data/experience";
+
+export default function ExperienceShowcase() {
+  const [activeId, setActiveId] = useState(EXPERIENCE[0].id);
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const activeIndex = EXPERIENCE.findIndex(({ id }) => id === activeId);
+  const active = EXPERIENCE[activeIndex] ?? EXPERIENCE[0];
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex = index;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % EXPERIENCE.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + EXPERIENCE.length) % EXPERIENCE.length;
+    else return;
+    event.preventDefault();
+    setActiveId(EXPERIENCE[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
+  return (
+    <section id="experience" className="experience-section scroll-mt-28 px-6 py-24 sm:px-14 md:px-20">
+      <div className="mx-auto max-w-7xl">
+        <div className="experience-heading">
+          <div>
+            <p className="project-kicker">CAREER NOTES</p>
+            <h2>Where I’ve made <em>an impact.</em></h2>
+          </div>
+        </div>
+
+        <div className="experience-workbench">
+          <aside className="experience-rail" aria-label="Experience history">
+            <div className="experience-tabs" role="tablist" aria-label="Choose an experience" aria-orientation="vertical">
+              {EXPERIENCE.map((role, index) => (
+                <button
+                  key={role.id}
+                  ref={(node) => { tabRefs.current[index] = node; }}
+                  type="button"
+                  role="tab"
+                  id={`experience-tab-${role.id}`}
+                  aria-selected={activeId === role.id}
+                  aria-controls="experience-panel"
+                  tabIndex={activeId === role.id ? 0 : -1}
+                  className={`experience-tab${activeId === role.id ? " is-active" : ""}`}
+                  onClick={() => setActiveId(role.id)}
+                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                >
+                  <span className="experience-logo-frame">
+                    <Image src={role.logo} alt="" width={38} height={38} className="experience-company-logo" />
+                  </span>
+                  <span className="experience-tab-copy">
+                    <strong>{role.company}</strong>
+                    <small>{role.title}</small>
+                  </span>
+                  <span className="experience-date-block" aria-label={`${role.dates.start} to ${role.dates.end}`}>
+                    <span>{role.dates.start}</span>
+                    <i aria-hidden="true">→</i>
+                    <span>{role.dates.end}</span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </aside>
+
+          <div
+            className="experience-panel"
+            id="experience-panel"
+            role="tabpanel"
+            aria-labelledby={`experience-tab-${active.id}`}
+            tabIndex={0}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.article
+                key={active.id}
+                className="experience-entry"
+                initial={{ opacity: 0, y: 9 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+              >
+                <div className="experience-entry-heading">
+                  <div className="experience-company-lockup">
+                    <span className="experience-detail-logo-frame">
+                      <Image src={active.logo} alt={`${active.company} logo`} width={52} height={52} className="experience-detail-logo" priority />
+                    </span>
+                    <div>
+                      <h3>{active.title}</h3>
+                      <div className="experience-links">
+                        <a href={active.href} target="_blank" rel="noopener noreferrer" className="experience-company-link">
+                          {active.company}<ArrowUpRight size={14} />
+                        </a>
+                        {active.productHref && (
+                          <a className="experience-product-inline" href={active.productHref} target="_blank" rel="noopener noreferrer">
+                            {active.product}<ArrowUpRight size={13} />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <p className="experience-date-range" aria-label={`${active.dates.start} to ${active.dates.end}`}>
+                    <span>{active.dates.start}</span><i aria-hidden="true">→</i><span>{active.dates.end}</span>
+                  </p>
+                </div>
+
+                <div className="experience-contributions-head">
+                  <span>WHAT I WORKED ON</span>
+                </div>
+                <ul className="experience-contributions">
+                  {active.highlights.map((highlight) => (
+                    <li key={highlight}>
+                      <span className="experience-contribution-check"><Check size={14} strokeWidth={2.5} /></span>
+                      <p>{highlight}</p>
+                    </li>
+                  ))}
+                </ul>
+
+              </motion.article>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

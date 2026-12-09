@@ -9,7 +9,7 @@ const CustomTextarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HT
         ref={ref}
         {...props}
         className={classNames(
-          "w-full rounded-lg border-none bg-background font-semibold text-accent placeholder:font-normal placeholder:text-zinc-400 focus-within:border-2 focus-within:border-accent focus-within:ring-accent",
+          "w-full min-h-32 resize-y rounded-xl border border-border bg-background px-4 py-3 text-foreground shadow-sm placeholder:font-normal placeholder:text-muted-foreground focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20",
           className,
         )}
       />
