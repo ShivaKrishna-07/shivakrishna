@@ -3942,7 +3942,7 @@ body::-webkit-scrollbar-thumb {
 @media (max-width: 640px) {
   .hero-section {
     display: grid;
-    min-height: calc(100svh - 110px);
+    min-height: auto;
     align-content: start;
     padding-top: clamp(2rem, 7svh, 3.25rem);
     padding-bottom: 2rem;
