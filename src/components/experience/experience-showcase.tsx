@@ -28,10 +28,19 @@ function FormattedExperienceText({ text }: { text: string }) {
 
 export default function ExperienceShowcase() {
   const [activeId, setActiveId] = useState(EXPERIENCE[0].id);
+  const [expandedExperienceIds, setExpandedExperienceIds] = useState<Set<string>>(() => new Set());
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeIndex = EXPERIENCE.findIndex(({ id }) => id === activeId);
   const active = EXPERIENCE[activeIndex] ?? EXPERIENCE[0];
   const { sectionRef, goToIndex } = useScrollDrivenTabs(EXPERIENCE.length, (index) => setActiveId(EXPERIENCE[index].id));
+  const toggleExperienceHighlights = (id: string) => {
+    setExpandedExperienceIds((expanded) => {
+      const next = new Set(expanded);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index;
     if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % EXPERIENCE.length;
@@ -158,29 +167,46 @@ export default function ExperienceShowcase() {
         </div>
 
         <ol className="experience-mobile-timeline" aria-label="Work experience timeline">
-          {EXPERIENCE.map((role) => (
-            <li className="experience-timeline-item" key={role.id}>
-              <span className="experience-timeline-marker" aria-hidden="true" />
-              <article className="experience-timeline-card">
-                <div className="experience-timeline-heading">
-                  <span className="experience-timeline-logo-frame">
-                    <Image src={role.logo} alt="" width={38} height={38} className="experience-timeline-logo" />
-                  </span>
-                  <div>
-                    <h3>{role.title}</h3>
-                    {role.href ? (
-                      <a href={role.href} target="_blank" rel="noopener noreferrer">{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a>
-                    ) : <span>{role.company}</span>}
+          {EXPERIENCE.map((role) => {
+            const expanded = expandedExperienceIds.has(role.id);
+            return (
+              <li className="experience-timeline-item" key={role.id}>
+                <span className="experience-timeline-marker" aria-hidden="true" />
+                <article className="experience-timeline-card">
+                  <div className="experience-timeline-heading">
+                    <span className="experience-timeline-logo-frame">
+                      <Image src={role.logo} alt="" width={38} height={38} className="experience-timeline-logo" />
+                    </span>
+                    <div>
+                      <h3>{role.title}</h3>
+                      {role.href ? (
+                        <a href={role.href} target="_blank" rel="noopener noreferrer">{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a>
+                      ) : <span>{role.company}</span>}
+                    </div>
                   </div>
-                </div>
-                <p className="experience-timeline-dates">{role.dates.start}<span aria-hidden="true">·</span>{role.dates.end}</p>
-                <ul>
-                  {role.highlights.map((highlight) => <li key={highlight}><Check size={14} aria-hidden="true" /><span><FormattedExperienceText text={highlight} /></span></li>)}
-                </ul>
-                <TechStack items={role.technologies} className="experience-tech-stack" />
-              </article>
-            </li>
-          ))}
+                  <p className="experience-timeline-dates">{role.dates.start}<span aria-hidden="true">·</span>{role.dates.end}</p>
+                  <ul
+                    className={`experience-timeline-highlights${expanded ? " is-expanded" : ""}`}
+                    id={`experience-highlights-${role.id}`}
+                  >
+                    {role.highlights.map((highlight) => <li key={highlight}><Check size={14} aria-hidden="true" /><span><FormattedExperienceText text={highlight} /></span></li>)}
+                  </ul>
+                  {role.highlights.length > 3 && (
+                    <button
+                      className="mobile-show-more"
+                      type="button"
+                      aria-expanded={expanded}
+                      aria-controls={`experience-highlights-${role.id}`}
+                      onClick={() => toggleExperienceHighlights(role.id)}
+                    >
+                      {expanded ? "Show less" : "Show more"}
+                    </button>
+                  )}
+                  <TechStack items={role.technologies} className="experience-tech-stack" />
+                </article>
+              </li>
+            );
+          })}
         </ol>
       </div>
     </section>

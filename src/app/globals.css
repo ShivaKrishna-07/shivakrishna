@@ -4084,7 +4084,7 @@ body::-webkit-scrollbar-thumb {
     touch-action: pan-y;
   }
 
-  .project-workbench.scroll-driven-workbench .project-panel {
+  .project-workbench.scroll-driven-workbench .project-panel:not(.project-panel-neighbor) {
     animation: showcase-tab-arrive 300ms ease both;
   }
 
@@ -4325,6 +4325,10 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
+.mobile-show-more {
+  display: none;
+}
+
 .experience-entry-heading {
   padding-bottom: 0.6rem;
 }
@@ -4455,6 +4459,31 @@ body::-webkit-scrollbar-thumb {
 }
 
 @media (max-width: 640px) {
+  .project-highlights:not(.is-expanded) > li:nth-child(n + 4),
+  .experience-timeline-highlights:not(.is-expanded) > li:nth-child(n + 4) {
+    display: none;
+  }
+
+  .mobile-show-more {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    align-self: flex-start;
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    color: hsl(var(--accent));
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .experience-timeline-card .experience-tech-stack {
+    max-height: 2.55rem;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 640px) {
   /* Layer the neighboring project cards behind the active slide. */
   .project-mobile-deck {
     position: relative;
@@ -4523,7 +4552,7 @@ body::-webkit-scrollbar-thumb {
     margin-inline: auto;
   }
 
-  .project-workbench.scroll-driven-workbench .project-panel {
+  .project-workbench.scroll-driven-workbench .project-panel:not(.project-panel-neighbor) {
     animation: mobile-project-arrive 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
@@ -4676,8 +4705,8 @@ body::-webkit-scrollbar-thumb {
   .project-panel-neighbor {
     position: absolute;
     z-index: 0;
-    top: 0.3rem;
-    bottom: 0.3rem;
+    top: 1.05rem;
+    bottom: 1.05rem;
     left: 50%;
     display: grid;
     width: calc(100% - 64px);
@@ -4728,7 +4757,7 @@ body::-webkit-scrollbar-thumb {
   }
 
   .project-preview {
-    position: static;
+    position: relative;
     overflow: visible;
     border-radius: 14px;
   }

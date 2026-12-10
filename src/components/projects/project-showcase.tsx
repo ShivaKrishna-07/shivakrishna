@@ -291,6 +291,8 @@ function ProjectCardContent({
   onNext?: () => void;
   onDemo: () => void;
 }) {
+  const [showAllHighlights, setShowAllHighlights] = useState(false);
+
   return (
     <>
       <div className="project-preview-column">
@@ -336,7 +338,10 @@ function ProjectCardContent({
 
         <div className="project-detail-body">
           <p className="project-description">{project.description}</p>
-          <ul className="project-highlights">
+          <ul
+            className={`project-highlights${showAllHighlights ? " is-expanded" : ""}`}
+            id={active ? `project-highlights-${project.id}` : undefined}
+          >
             {project.highlights.map((highlight) => (
               <li key={highlight}>
                 <span><Check size={13} strokeWidth={2.6} /></span>
@@ -344,6 +349,17 @@ function ProjectCardContent({
               </li>
             ))}
           </ul>
+          {active && project.highlights.length > 3 && (
+            <button
+              className="mobile-show-more"
+              type="button"
+              aria-expanded={showAllHighlights}
+              aria-controls={`project-highlights-${project.id}`}
+              onClick={() => setShowAllHighlights((expanded) => !expanded)}
+            >
+              {showAllHighlights ? "Show less" : "Show more"}
+            </button>
+          )}
         </div>
       </div>
     </>
