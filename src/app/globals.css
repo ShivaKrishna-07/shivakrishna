@@ -1259,12 +1259,14 @@ body::-webkit-scrollbar-thumb {
 .hero-tech-ribbon { width: min(100%, 1120px); margin: clamp(1.6rem, 4vh, 3rem) auto 0; }
 .hero-tech-label { display: block; margin-bottom: 0.85rem; color: hsl(var(--muted-foreground) / 0.7); font-size: 0.55rem; font-weight: 720; letter-spacing: 0.16em; text-align: center; }
 .hero-tech-viewport { overflow: hidden; padding: 0.65rem 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.hero-tech-mobile-rows { display: none; }
 .hero-tech-window { display: flex; width: max-content; animation: hero-tech-marquee 34s linear infinite; }
 .hero-tech-ribbon:hover .hero-tech-window { animation-play-state: paused; }
 .hero-tech-track { display: flex; flex: none; align-items: center; gap: clamp(1.4rem, 3vw, 2.8rem); padding: 0 clamp(0.7rem, 1.5vw, 1.4rem); }
 .hero-tech-item { display: inline-flex; align-items: center; gap: 0.55rem; color: hsl(var(--muted-foreground)); font-size: 0.73rem; font-weight: 560; white-space: nowrap; }
 .hero-tech-item img { width: 20px; height: 20px; object-fit: contain; }
 @keyframes hero-tech-marquee { to { transform: translateX(-50%); } }
+@keyframes hero-tech-marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.7rem; margin-top: 1.55rem; }
 .hero-primary-action, .hero-resume-action { display: inline-flex; }
 @keyframes hero-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -3993,6 +3995,27 @@ body::-webkit-scrollbar-thumb {
 
   .hero-tech-ribbon {
     margin-top: 1.6rem;
+  }
+
+  .hero-tech-desktop-viewport {
+    display: none;
+  }
+
+  .hero-tech-mobile-rows {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .hero-tech-mobile-viewport {
+    padding-block: 0.35rem;
+  }
+
+  .hero-tech-mobile-viewport .hero-tech-window {
+    animation-duration: 22s;
+  }
+
+  .hero-tech-mobile-viewport.is-reverse .hero-tech-window {
+    animation-name: hero-tech-marquee-reverse;
   }
 
   .project-rail {
