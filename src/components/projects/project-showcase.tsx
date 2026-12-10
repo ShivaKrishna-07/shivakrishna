@@ -218,7 +218,7 @@ function ProjectDemoModal({
   );
 }
 
-function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[number] }) {
+function ProjectVideoPreview({ project, shouldPlay = true }: { project: (typeof FEATURED_PROJECTS)[number]; shouldPlay?: boolean }) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
@@ -240,13 +240,13 @@ function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
-    if (!isNearViewport || reduceMotion) {
+    if (!isNearViewport || reduceMotion || !shouldPlay) {
       video.pause();
       return;
     }
     void video.play().catch(() => undefined);
     return () => video.pause();
-  }, [isNearViewport, reduceMotion, project.id]);
+  }, [isNearViewport, reduceMotion, project.id, shouldPlay]);
 
   return (
     <div className="project-video-stage" ref={frameRef}>
@@ -254,7 +254,7 @@ function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[
         ref={videoRef}
         className={`project-preview-video${videoReady ? " is-ready" : ""}`}
         src={isNearViewport ? project.previewUrl : undefined}
-        autoPlay={isNearViewport && !reduceMotion}
+        autoPlay={shouldPlay && isNearViewport && !reduceMotion}
         muted
         loop
         playsInline
@@ -263,6 +263,80 @@ function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[
         onLoadedData={() => setVideoReady(true)}
       />
     </div>
+  );
+}
+
+function ProjectCardContent({
+  project,
+  active,
+  onPrevious,
+  onNext,
+  onDemo,
+}: {
+  project: (typeof FEATURED_PROJECTS)[number];
+  active: boolean;
+  onPrevious?: () => void;
+  onNext?: () => void;
+  onDemo: () => void;
+}) {
+  return (
+    <>
+      <div className="project-preview-column">
+        <div className="project-preview">
+          <div className="project-preview-toolbar">
+            <div className="preview-window-dots" aria-hidden="true"><i /><i /><i /></div>
+            <span className="preview-window-title">
+              <Image src={project.logo} alt="" width={19} height={19} />
+              <span>{project.name}</span>
+            </span>
+          </div>
+          {active && (
+            <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
+              <button type="button" onClick={onPrevious} aria-label="Previous project">
+                <ChevronLeft size={21} aria-hidden="true" />
+              </button>
+              <button type="button" onClick={onNext} aria-label="Next project">
+                <ChevronRight size={21} aria-hidden="true" />
+              </button>
+            </div>
+          )}
+          <ProjectVideoPreview project={project} shouldPlay={active} />
+        </div>
+
+        <div className="project-action-row">
+          <a className="action-button action-button-primary hero-primary-action project-action project-action-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            Visit product <ArrowUpRight size={17} />
+          </a>
+          <button className="action-button action-button-secondary project-action project-action-secondary" type="button" onClick={onDemo}>
+            <Play size={15} fill="currentColor" /> Watch demo
+          </button>
+        </div>
+      </div>
+
+      <div className="project-details">
+        <div className="project-detail-heading">
+          <div className="project-name-lockup">
+            <Image src={project.logo} alt={`${project.name} logo`} width={38} height={38} className="project-detail-logo" />
+            <div><h3>{project.name}</h3></div>
+          </div>
+          <p className="project-short">{project.short}</p>
+        </div>
+
+        <div className="project-detail-body">
+          <div className="project-description-block">
+            <p>{project.description}</p>
+            <div className="project-signals" aria-label="Build details">
+              {project.signals.map((signal) => <span key={signal}>{signal}</span>)}
+            </div>
+          </div>
+          <ul className="project-highlights">
+            {project.highlights.map((highlight) => (
+              <li key={highlight}><span><Check size={13} strokeWidth={2.6} /></span>{highlight}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -367,12 +441,12 @@ export default function ProjectShowcase() {
           </aside>
 
           <div className="project-mobile-deck" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-            <button className="project-carousel-neighbor is-previous" type="button" onClick={() => selectProject(activeIndex - 1)} aria-label={`Previous project: ${FEATURED_PROJECTS[(activeIndex + FEATURED_PROJECTS.length - 1) % FEATURED_PROJECTS.length].name}`}>
-              <span>{FEATURED_PROJECTS[(activeIndex + FEATURED_PROJECTS.length - 1) % FEATURED_PROJECTS.length].name}</span>
-            </button>
-            <button className="project-carousel-neighbor is-next" type="button" onClick={() => selectProject(activeIndex + 1)} aria-label={`Next project: ${FEATURED_PROJECTS[(activeIndex + 1) % FEATURED_PROJECTS.length].name}`}>
-              <span>{FEATURED_PROJECTS[(activeIndex + 1) % FEATURED_PROJECTS.length].name}</span>
-            </button>
+            <div className="project-panel project-panel-neighbor is-previous" aria-hidden="true">
+              <ProjectCardContent project={FEATURED_PROJECTS[(activeIndex + FEATURED_PROJECTS.length - 1) % FEATURED_PROJECTS.length]} active={false} onDemo={() => undefined} />
+            </div>
+            <div className="project-panel project-panel-neighbor is-next" aria-hidden="true">
+              <ProjectCardContent project={FEATURED_PROJECTS[(activeIndex + 1) % FEATURED_PROJECTS.length]} active={false} onDemo={() => undefined} />
+            </div>
             <div
               key={project.id}
               className="project-panel"
@@ -382,62 +456,13 @@ export default function ProjectShowcase() {
               tabIndex={0}
               style={{ "--carousel-offset": `${slideDirection * 22}px` } as CSSProperties}
             >
-            <div className="project-preview-column">
-              <div className="project-preview">
-                <div className="project-preview-toolbar">
-                  <div className="preview-window-dots" aria-hidden="true"><i /><i /><i /></div>
-                  <span className="preview-window-title">
-                    <Image src={project.logo} alt="" width={19} height={19} />
-                    <span>{project.name}</span>
-                  </span>
-                </div>
-                <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
-                  <button type="button" onClick={() => selectProject(activeIndex - 1)} aria-label="Previous project">
-                    <ChevronLeft size={21} aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => selectProject(activeIndex + 1)} aria-label="Next project">
-                    <ChevronRight size={21} aria-hidden="true" />
-                  </button>
-                </div>
-                <ProjectVideoPreview key={project.id} project={project} />
-              </div>
-
-              <div className="project-action-row">
-                <a className="action-button action-button-primary hero-primary-action project-action project-action-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Visit product <ArrowUpRight size={17} />
-                </a>
-                <button className="action-button action-button-secondary project-action project-action-secondary" type="button" onClick={() => setDemoOpen(true)}>
-                  <Play size={15} fill="currentColor" /> Watch demo
-                </button>
-              </div>
-            </div>
-
-            <div className="project-details">
-              <div className="project-detail-heading">
-                <div className="project-name-lockup">
-                  <Image src={project.logo} alt={`${project.name} logo`} width={38} height={38} className="project-detail-logo" />
-                  <div>
-                    <h3>{project.name}</h3>
-                  </div>
-                </div>
-                <p className="project-short">{project.short}</p>
-              </div>
-
-              <div className="project-detail-body">
-                <div className="project-description-block">
-                  <p>{project.description}</p>
-                  <div className="project-signals" aria-label="Build details">
-                    {project.signals.map((signal) => <span key={signal}>{signal}</span>)}
-                  </div>
-                </div>
-                <ul className="project-highlights">
-                  {project.highlights.map((highlight) => (
-                    <li key={highlight}><span><Check size={13} strokeWidth={2.6} /></span>{highlight}</li>
-                  ))}
-                </ul>
-              </div>
-
-            </div>
+              <ProjectCardContent
+                project={project}
+                active
+                onPrevious={() => selectProject(activeIndex - 1)}
+                onNext={() => selectProject(activeIndex + 1)}
+                onDemo={() => setDemoOpen(true)}
+              />
             </div>
           </div>
         </div>

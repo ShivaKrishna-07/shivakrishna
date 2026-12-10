@@ -3895,6 +3895,10 @@ body::-webkit-scrollbar-thumb {
   display: none;
 }
 
+.project-panel-neighbor {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .hero-section {
     display: grid;
@@ -4370,32 +4374,39 @@ body::-webkit-scrollbar-thumb {
     overflow: visible;
   }
 
-  .project-carousel-neighbor {
-    top: 0.65rem;
-    bottom: 0.65rem;
-    left: 24px;
-    width: calc(100% - 48px);
+  .project-panel-neighbor {
+    position: absolute;
+    z-index: 0;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    left: 32px;
+    display: grid;
+    width: calc(100% - 64px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    margin: 0;
+    overflow: hidden;
+    padding: 0.75rem;
     border-color: hsl(var(--foreground) / 0.14);
     border-radius: 20px;
-    background: linear-gradient(145deg, #1b1d1e, #141516 70%);
+    background: #111;
     box-shadow: 0 12px 30px rgb(0 0 0 / 0.38), inset 0 1px rgb(255 255 255 / 0.035);
+    pointer-events: none;
   }
 
-  .project-carousel-neighbor::after {
-    background: linear-gradient(145deg, rgb(36 40 41 / 0.55), transparent 62%);
+  .project-panel-neighbor.is-previous {
+    transform: translateX(-32px) scale(0.985);
   }
 
-  .project-carousel-neighbor.is-previous {
-    transform: translateX(-34px) scale(0.985);
+  .project-panel-neighbor.is-next {
+    transform: translateX(32px) scale(0.985);
   }
 
-  .project-carousel-neighbor.is-next {
-    transform: translateX(34px) scale(0.985);
-  }
-
-  .project-workbench.scroll-driven-workbench .project-panel {
+  .project-workbench.scroll-driven-workbench .project-panel:not(.project-panel-neighbor) {
     display: grid;
-    width: calc(100% - 48px);
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 64px);
     grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     margin: 0;
@@ -4416,6 +4427,7 @@ body::-webkit-scrollbar-thumb {
   }
 
   .project-preview {
+    position: static;
     overflow: visible;
     border-radius: 14px;
   }
@@ -4437,9 +4449,10 @@ body::-webkit-scrollbar-thumb {
   }
 
   .project-mobile-carousel-controls {
-    top: calc(36px + (100% - 36px) / 2);
-    right: 0.55rem;
-    left: 0.55rem;
+    top: 50%;
+    right: -1.15rem;
+    left: -1.15rem;
+    transform: translateY(-50%);
   }
 
   .project-mobile-carousel-controls > button {
@@ -4451,9 +4464,7 @@ body::-webkit-scrollbar-thumb {
     backdrop-filter: none;
   }
 
-  .project-mobile-carousel-controls > button:first-child:last-child {
-    margin-inline: auto;
-  }
+  .project-panel-neighbor .project-action-row { margin-top: 0.85rem; }
 
   .project-details {
     padding: 0.2rem 0.1rem 0.1rem;
