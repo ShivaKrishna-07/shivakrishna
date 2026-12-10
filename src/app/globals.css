@@ -532,7 +532,7 @@ body::-webkit-scrollbar-thumb {
   gap: 0.55rem;
 }
 
-.project-highlights li > span {
+.project-highlights li > span:first-child {
   display: grid;
   width: 18px;
   height: 18px;
@@ -2105,6 +2105,14 @@ body::-webkit-scrollbar-thumb {
   text-decoration: none;
 }
 
+.experience-product-logo {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid hsl(var(--foreground) / 0.14);
+  border-radius: 4px;
+  object-fit: cover;
+}
+
 .experience-company-link:hover,
 .experience-product-inline:hover {
   text-decoration: underline;
@@ -2163,8 +2171,25 @@ body::-webkit-scrollbar-thumb {
 .experience-contributions p {
   max-width: 75ch;
   color: hsl(var(--foreground) / 0.88);
-  font-size: 0.84rem;
+  font-size: 0.9rem;
   line-height: 1.55;
+}
+
+.experience-contributions p strong,
+.experience-timeline-card > ul > li strong {
+  color: hsl(var(--foreground));
+  font-weight: 750;
+}
+
+.experience-contributions p code,
+.experience-timeline-card > ul > li code {
+  padding: 0.06em 0.3em;
+  border: 1px solid hsl(var(--foreground) / 0.1);
+  border-radius: 0.35em;
+  background: hsl(var(--foreground) / 0.06);
+  color: hsl(var(--accent));
+  font-family: var(--font-mono, ui-monospace), monospace;
+  font-size: 0.9em;
 }
 
 
@@ -2261,7 +2286,7 @@ body::-webkit-scrollbar-thumb {
   }
 
   .experience-contributions p {
-    font-size: 0.78rem;
+    font-size: 0.84rem;
   }
 }
 
@@ -3046,8 +3071,8 @@ body::-webkit-scrollbar-thumb {
   }
 
   .experience-contributions p {
-    font-size: 0.72rem;
-    line-height: 1.32;
+    font-size: 0.76rem;
+    line-height: 1.4;
   }
 
   .contact-frame {
@@ -3211,14 +3236,21 @@ body::-webkit-scrollbar-thumb {
 
   .scroll-driven-workbench .project-preview {
     display: flex;
-    flex: 1;
+    flex: 0 0 auto;
     flex-direction: column;
   }
 
   .scroll-driven-workbench .project-video-stage {
-    flex: 1;
+    flex: 0 0 auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .scroll-driven-workbench .project-details {
     min-height: 0;
-    aspect-ratio: auto;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: hsl(var(--foreground) / 0.2) transparent;
+    scrollbar-width: thin;
   }
 
   .project-workbench.scroll-driven-workbench .project-panel {
@@ -4129,7 +4161,7 @@ body::-webkit-scrollbar-thumb {
     align-items: start;
     gap: 0.45rem;
     color: hsl(var(--foreground) / 0.84);
-    font-size: 0.74rem;
+    font-size: 0.8rem;
     line-height: 1.5;
   }
 
@@ -4152,6 +4184,244 @@ body::-webkit-scrollbar-thumb {
 
   .experience-timeline-card {
     padding: 0.8rem;
+  }
+}
+
+/* Compact technology rows used in project and experience details. */
+.project-detail-heading {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.project-detail-body {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+  padding: 0.9rem 0 0;
+}
+
+.project-description {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.project-highlights {
+  gap: 0.42rem;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.project-highlights li {
+  padding: 0.2rem 0;
+  border: 0;
+}
+
+.experience-contributions-head {
+  margin-top: 0.45rem;
+  margin-bottom: 0.4rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 0;
+}
+
+.experience-contributions {
+  gap: 0.5rem;
+}
+
+.experience-contributions li {
+  padding: 0.05rem 0;
+  border: 0;
+}
+
+.experience-contributions p {
+  font-size: 0.84rem;
+  line-height: 1.32;
+}
+
+/* Clean active treatment for the experience selector. */
+.experience-workbench .experience-rail {
+  background: hsl(var(--muted) / 0.38);
+}
+
+.experience-workbench .experience-tab {
+  position: relative;
+  overflow: hidden;
+  border-color: hsl(var(--border) / 0.52);
+  background: transparent;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.experience-workbench .experience-tab:hover {
+  transform: translateX(2px);
+  border-color: hsl(var(--border));
+  background: hsl(var(--background) / 0.55);
+}
+
+.experience-workbench .experience-tab.is-active {
+  transform: translateX(2px);
+  border-color: hsl(var(--border));
+  background: hsl(var(--background));
+  box-shadow: none;
+}
+
+.experience-workbench .experience-tab.is-active::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  border-radius: inherit;
+  background: hsl(var(--accent) / 0.82);
+  content: "";
+}
+
+.experience-workbench .experience-tab.is-active .experience-tab-copy strong {
+  color: hsl(var(--foreground));
+}
+
+.experience-workbench .experience-tab.is-active .experience-logo-frame {
+  border-color: hsl(var(--border));
+  box-shadow: none;
+}
+
+.project-highlights .project-highlight-copy strong {
+  display: inline;
+  color: hsl(var(--foreground));
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-workbench .experience-tab {
+    transition: none;
+  }
+}
+
+.experience-entry-heading {
+  padding-bottom: 0.6rem;
+}
+
+.experience-tech-stack {
+  margin-top: 0.4rem;
+  padding-top: 0.4rem;
+}
+
+.tech-stack {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 0.25rem;
+  padding-top: 0.55rem;
+  border-top: 0;
+}
+
+.tech-stack ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.project-tech-stack {
+  justify-content: center;
+  margin-top: 0.65rem;
+}
+
+.project-tech-stack ul {
+  justify-content: center;
+}
+
+.tech-stack li {
+  display: grid;
+  width: 1.9rem;
+  height: 1.9rem;
+  place-items: center;
+  padding: 0.28rem;
+  border: 1px solid hsl(var(--foreground) / 0.1);
+  border-radius: 9px;
+  background: hsl(var(--foreground) / 0.035);
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.tech-stack li:hover {
+  border-color: hsl(var(--accent) / 0.35);
+  background: hsl(var(--accent) / 0.07);
+}
+
+.tech-stack li img {
+  width: 100%;
+  height: 100%;
+  flex: none;
+  object-fit: contain;
+}
+
+.experience-tech-stack {
+  margin-top: 0.65rem;
+  padding-top: 0.7rem;
+  padding-left: 0;
+  border-top: 0;
+  border-left: 0;
+}
+
+.experience-entry-content {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.experience-contributions p {
+  max-width: none;
+}
+
+.experience-timeline-card .experience-tech-stack {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  padding-left: 0;
+  border-top: 0;
+  border-left: 0;
+}
+
+@media (min-width: 1101px) {
+  .experience-tech-stack ul {
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .project-highlights {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-entry-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-entry-content > .experience-tech-stack {
+    margin-top: 0.7rem;
+    padding-top: 0.75rem;
+    padding-left: 0;
+    border-top: 0;
+    border-left: 0;
+  }
+
+  .project-detail-body {
+    gap: 0.8rem;
+  }
+
+  .project-description {
+    font-size: 0.8rem;
+  }
+
+  .project-highlights {
+    font-size: 0.76rem;
+  }
+
+  .tech-stack ul {
+    gap: 0.4rem;
+  }
+
+  .tech-stack li {
+    width: 1.8rem;
+    height: 1.8rem;
   }
 }
 

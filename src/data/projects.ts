@@ -4,6 +4,11 @@ export type ProjectScreenshot = {
   label: string;
 };
 
+export type ProjectTechnology = {
+  name: string;
+  logo?: string;
+};
+
 export type FeaturedProject = {
   id: string;
   name: string;
@@ -16,7 +21,7 @@ export type FeaturedProject = {
   previewUrl: string;
   screenshots: ProjectScreenshot[];
   highlights: string[];
-  signals: string[];
+  technologies: ProjectTechnology[];
 };
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
@@ -25,8 +30,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     name: "Prodo",
     category: "AI marketing operations",
     short: "A marketing team, running as software.",
-    description:
-      "A product-aware system that researches a brand, creates social content and runs its weekly publishing workflow.",
+    description: "Plans, creates, and publishes social media posts for a business.",
     logo: "/projects/prodo-logo.svg",
     liveUrl: "https://getprodo.vercel.app/",
     videoUrl: "/projects/prodo-demo.mp4",
@@ -54,19 +58,50 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     highlights: [
-      "Researches a brand and its products before creating content.",
-      "Plans, creates and publishes a week of social posts.",
-      "Coordinates specialist AI agents across six social platforms.",
+      "Learns about a business and its products to create relevant posts.",
+      "Plans a week of posts for **six social platforms**.",
+      "Creates image ads, carousel posts, and short videos.",
+      "Checks posts for quality before they are ready to publish.",
+      "Lets teams review posts or publish them automatically on a schedule.",
+      "Uses post results to help plan better content for the next week.",
+      "Tracks AI usage and lets teams set monthly spending limits.",
+      "Keeps each business’s accounts and content separate and private.",
+      "A topic heatmap shows which subjects appear most often in past papers.",
+      "A study planner uses available time to prioritize high-mark topics and track exam coverage.",
+      "Jump to the lecture moment that explains a question, and get handwritten answers checked.",
+      "Prof Mode asks likely exam questions aloud for spoken practice.",
     ],
-    signals: ["10 specialist agents", "6 social platforms", "Weekly publishing"],
+    technologies: [
+      { name: "Next.js", logo: "/logos/nextdotjs.svg" },
+      { name: "React", logo: "/icons/reactjs.svg" },
+      { name: "TypeScript", logo: "/icons/typescript.svg" },
+      { name: "Tailwind CSS", logo: "/icons/tailwindcss.svg" },
+      { name: "TanStack Query", logo: "/logos/tanstack.svg" },
+      { name: "Zustand" },
+      { name: "Supabase", logo: "/logos/supabase.svg" },
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "pgvector", logo: "/logos/postgresql.svg" },
+      { name: "Cloudflare R2", logo: "/logos/cloudflare.svg" },
+      { name: "OpenAI", logo: "/logos/openai.svg" },
+      { name: "ElevenLabs", logo: "/logos/elevenlabs.svg" },
+      { name: "Zod", logo: "/logos/zod.svg" },
+      { name: "Resend", logo: "/logos/resend.svg" },
+      { name: "Vercel", logo: "/logos/vercel.svg" },
+      { name: "Docker", logo: "/icons/docker.svg" },
+      { name: "Inngest", logo: "/logos/inngest.svg" },
+      { name: "Remotion", logo: "/logos/remotion.svg" },
+      { name: "Twelve Labs", logo: "/logos/twelvelabs.svg" },
+      { name: "ScrapeCreators", logo: "/logos/scrapecreators.svg" },
+      { name: "Satori" },
+      { name: "Kie, Firecrawl and Zernio" },
+    ],
   },
   {
     id: "prep",
     name: "Prep",
     category: "AI study workspace",
     short: "A clearer way to prepare for exams.",
-    description:
-      "An academic workspace that brings course material together and helps students turn past papers into a focused study plan.",
+    description: "AI study support helps students plan revision and work through course questions, with past-paper analysis to spot recurring exam topics.",
     logo: "/projects/prep-logo.png",
     liveUrl: "https://preph.vercel.app/",
     videoUrl: "/projects/prep-demo.mp4",
@@ -94,19 +129,35 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     highlights: [
-      "Keeps notes, syllabus, past papers and lectures together by subject.",
-      "Finds repeated questions and high-value topics in past papers.",
-      "Adds an AI study chat and spoken professor mode.",
+      "Builds a study plan around available time, prioritizes high-mark topics, and tracks exam coverage.",
+      "The study chatbot uses **RAG** and **Elasticsearch** to find answers across notes, the syllabus, and PYQs.",
+      "Runs spoken quizzes on likely questions and reviews students’ answers.",
+      "Finds repeated questions across **2–10 past papers** and highlights common short and high-mark topics.",
+      "Checks **handwritten answers** and shows students what is missing.",
+      "Shows a syllabus heatmap so students can see which topics appear most often.",
+      "Jumps from a question to the lecture segment that explains it.",
     ],
-    signals: ["JNTUH + VBIT", "9 branches", "2–10 paper analysis"],
+    technologies: [
+      { name: "Next.js", logo: "/logos/nextdotjs.svg" },
+      { name: "React", logo: "/icons/reactjs.svg" },
+      { name: "TypeScript", logo: "/icons/typescript.svg" },
+      { name: "Tailwind CSS", logo: "/icons/tailwindcss.svg" },
+      { name: "MongoDB", logo: "/icons/mongodb.svg" },
+      { name: "Node.js", logo: "/icons/nodejs.svg" },
+      { name: "Google Drive API", logo: "/logos/google.svg" },
+      { name: "Gemini", logo: "/logos/gemini.svg" },
+      { name: "Clerk", logo: "/logos/clerk.svg" },
+      { name: "pdf.js" },
+      { name: "Tesseract.js" },
+      { name: "Zustand" },
+    ],
   },
   {
     id: "instant",
     name: "Instant",
     category: "Real-time communication",
     short: "A conversation that keeps its momentum.",
-    description:
-      "A real-time messaging app with voice and video calls, media sharing and delivery states built into the conversation.",
+    description: "A chat app with voice and video calls, unread summaries, live translation, call recaps, and shared plans.",
     logo: "/projects/instant-logo.png",
     liveUrl: "https://instant-cyan-psi.vercel.app/",
     videoUrl: "/projects/instant-demo.mp4",
@@ -134,19 +185,36 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     highlights: [
-      "Delivers one-to-one messages with sent, delivered and read states.",
-      "Supports voice notes, photos and browser-to-browser calls.",
-      "Keeps presence and in-chat search in sync in real time.",
+      "Includes one-to-one **voice calls** and **video calls** using WebRTC.",
+      "Removes pauses and **background noise** from voice notes and adds a short summary.",
+      "Translates chat messages and shows **live captions** during calls.",
+      "Summarizes what people missed in **unread chats**.",
+      "After a call, shows the **decisions** and who will do each task.",
+      "Helps everyone choose a plan by **voting in the chat**.",
+      "Lets people **hold to record** a quick voice message and release to send it.",
+      "Supports **text, image, audio, and video messages**.",
     ],
-    signals: ["Socket.IO", "WebRTC calls", "Live presence"],
+    technologies: [
+      { name: "Next.js", logo: "/logos/nextdotjs.svg" },
+      { name: "React", logo: "/icons/reactjs.svg" },
+      { name: "Node.js", logo: "/icons/nodejs.svg" },
+      { name: "Express", logo: "/logos/express.svg" },
+      { name: "Socket.IO", logo: "/logos/socketio.svg" },
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "WebRTC", logo: "/logos/webrtc.svg" },
+      { name: "Cloudinary", logo: "/logos/cloudinary.svg" },
+      { name: "Framer Motion", logo: "/logos/framer.svg" },
+      { name: "Google OAuth", logo: "/logos/google.svg" },
+      { name: "MediaRecorder API" },
+      { name: "WaveSurfer" },
+    ],
   },
   {
     id: "automail",
     name: "Auto Mail",
     category: "AI email workspace",
     short: "Make a busy inbox easier to act on.",
-    description:
-      "An AI email workspace that sorts Gmail, summarizes long threads and answers inbox questions with links back to their source.",
+    description: "Helps people sort Gmail, understand long threads, and find answers in their inbox.",
     logo: "/projects/automail-logo.svg",
     liveUrl: "https://automaill.vercel.app/",
     videoUrl: "/projects/automail-demo.mp4",
@@ -174,10 +242,27 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       },
     ],
     highlights: [
-      "Syncs Gmail and sorts messages into six useful categories.",
-      "Summarizes threads and drafts replies with conversation context.",
-      "Answers inbox questions with citations to the source email.",
+      "Organizes Gmail messages into **six categories**.",
+      "Summarizes long conversations and drafts replies.",
+      "Searches email by meaning, even when the wording differs.",
+      "A morning brief summarizes the day’s important email and reads it aloud.",
+      "Follow-up reminders track replies and prepare a draft response.",
+      "A job board tracks applications, and bill alerts flag upcoming charges.",
+      "Finds follow-ups and useful details across connected messages.",
     ],
-    signals: ["6 smart folders", "768-value embeddings", "Source citations"],
+    technologies: [
+      { name: "Next.js", logo: "/logos/nextdotjs.svg" },
+      { name: "React", logo: "/icons/reactjs.svg" },
+      { name: "TypeScript" },
+      { name: "Node.js", logo: "/icons/nodejs.svg" },
+      { name: "Express", logo: "/logos/express.svg" },
+      { name: "Gmail API", logo: "/logos/gmail.svg" },
+      { name: "Gemini", logo: "/logos/gemini.svg" },
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "pgvector", logo: "/logos/postgresql.svg" },
+      { name: "TanStack Query", logo: "/logos/tanstack.svg" },
+      { name: "Zustand" },
+      { name: "Google OAuth", logo: "/logos/google.svg" },
+    ],
   },
 ];

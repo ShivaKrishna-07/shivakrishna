@@ -6,7 +6,25 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
 
 import { EXPERIENCE } from "@/data/experience";
+import TechStack from "@/components/tech-stack";
 import { useScrollDrivenTabs } from "@/hooks/use-scroll-driven-tabs";
+
+function FormattedExperienceText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (part.startsWith("**") && part.endsWith("**")) {
+          return <strong key={index}>{part.slice(2, -2)}</strong>;
+        }
+        if (part.startsWith("`") && part.endsWith("`")) {
+          return <code key={index}>{part.slice(1, -1)}</code>;
+        }
+        return part;
+      })}
+    </>
+  );
+}
 
 export default function ExperienceShowcase() {
   const [activeId, setActiveId] = useState(EXPERIENCE[0].id);
@@ -29,7 +47,7 @@ export default function ExperienceShowcase() {
       id="experience"
       ref={sectionRef}
       className="experience-section scroll-driven-showcase scroll-mt-28 px-6 py-24 sm:px-14 md:px-20"
-      style={{ "--showcase-scroll-length": `${(EXPERIENCE.length - 1) * 55}svh` } as CSSProperties}
+      style={{ "--showcase-scroll-length": `${EXPERIENCE.length * 55}svh` } as CSSProperties}
     >
       <div className="showcase-sticky-stage mx-auto max-w-7xl">
         <div className="experience-heading">
@@ -100,11 +118,14 @@ export default function ExperienceShowcase() {
                     <div>
                       <h3>{active.title}</h3>
                       <div className="experience-links">
-                        <a href={active.href} target="_blank" rel="noopener noreferrer" className="experience-company-link">
-                          {active.company}<ArrowUpRight size={14} />
-                        </a>
+                        {active.href ? (
+                          <a href={active.href} target="_blank" rel="noopener noreferrer" className="experience-company-link">
+                            {active.company}<ArrowUpRight size={14} />
+                          </a>
+                        ) : <span className="experience-company-link">{active.company}</span>}
                         {active.productHref && (
                           <a className="experience-product-inline" href={active.productHref} target="_blank" rel="noopener noreferrer">
+                            {active.productLogo && <Image src={active.productLogo} alt="" width={16} height={16} className="experience-product-logo" />}
                             {active.product}<ArrowUpRight size={13} />
                           </a>
                         )}
@@ -119,14 +140,17 @@ export default function ExperienceShowcase() {
                 <div className="experience-contributions-head">
                   <span>WHAT I WORKED ON</span>
                 </div>
-                <ul className="experience-contributions">
-                  {active.highlights.map((highlight) => (
-                    <li key={highlight}>
-                      <span className="experience-contribution-check"><Check size={14} strokeWidth={2.5} /></span>
-                      <p>{highlight}</p>
-                    </li>
-                  ))}
-                </ul>
+                <div className="experience-entry-content">
+                  <ul className="experience-contributions">
+                    {active.highlights.map((highlight) => (
+                      <li key={highlight}>
+                        <span className="experience-contribution-check"><Check size={14} strokeWidth={2.5} /></span>
+                        <p><FormattedExperienceText text={highlight} /></p>
+                      </li>
+                    ))}
+                  </ul>
+                  <TechStack items={active.technologies} className="experience-tech-stack" />
+                </div>
 
               </motion.article>
             </AnimatePresence>
@@ -144,13 +168,16 @@ export default function ExperienceShowcase() {
                   </span>
                   <div>
                     <h3>{role.title}</h3>
-                    <a href={role.href} target="_blank" rel="noopener noreferrer">{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a>
+                    {role.href ? (
+                      <a href={role.href} target="_blank" rel="noopener noreferrer">{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a>
+                    ) : <span>{role.company}</span>}
                   </div>
                 </div>
                 <p className="experience-timeline-dates">{role.dates.start}<span aria-hidden="true">·</span>{role.dates.end}</p>
                 <ul>
-                  {role.highlights.map((highlight) => <li key={highlight}><Check size={14} aria-hidden="true" />{highlight}</li>)}
+                  {role.highlights.map((highlight) => <li key={highlight}><Check size={14} aria-hidden="true" /><span><FormattedExperienceText text={highlight} /></span></li>)}
                 </ul>
+                <TechStack items={role.technologies} className="experience-tech-stack" />
               </article>
             </li>
           ))}

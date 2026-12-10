@@ -25,7 +25,8 @@ export function useScrollDrivenTabs(
         if (scrollDistance <= 0) return;
         const sectionStart = window.scrollY + section.getBoundingClientRect().top;
         const progress = Math.min(1, Math.max(0, (window.scrollY - sectionStart) / scrollDistance));
-        const index = Math.round(progress * (itemCountRef.current - 1));
+        // Keep the final tab active for a full scroll step before the section exits.
+        const index = Math.min(itemCountRef.current - 1, Math.floor(progress * itemCountRef.current));
         onSelectRef.current(index);
       });
     };
@@ -51,7 +52,9 @@ export function useScrollDrivenTabs(
 
     const scrollDistance = section.offsetHeight - stage.offsetHeight;
     const sectionStart = window.scrollY + section.getBoundingClientRect().top;
-    const progress = index / (itemCountRef.current - 1);
+    // Aim inside the tab's scroll interval so fractional pixel rounding cannot
+    // leave the previous tab selected, especially on the final tab.
+    const progress = index === 0 ? 0 : (index + 0.05) / itemCountRef.current;
     window.scrollTo({
       top: sectionStart + scrollDistance * progress,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",

@@ -30,6 +30,7 @@ import {
 } from "react";
 
 import { FEATURED_PROJECTS } from "@/data/projects";
+import TechStack from "@/components/tech-stack";
 import { useScrollDrivenTabs } from "@/hooks/use-scroll-driven-tabs";
 
 function formatTime(time: number) {
@@ -39,6 +40,17 @@ function formatTime(time: number) {
     .toString()
     .padStart(2, "0");
   return `${minutes}:${seconds}`;
+}
+
+function FormattedProjectText({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((part, index) => part.startsWith("**") && part.endsWith("**")
+        ? <strong key={index}>{part.slice(2, -2)}</strong>
+        : part)}
+    </>
+  );
 }
 
 function ProjectDemoModal({
@@ -311,6 +323,7 @@ function ProjectCardContent({
             <Play size={15} fill="currentColor" /> Watch demo
           </button>
         </div>
+        <TechStack items={project.technologies} className="project-tech-stack" />
       </div>
 
       <div className="project-details">
@@ -319,19 +332,16 @@ function ProjectCardContent({
             <Image src={project.logo} alt={`${project.name} logo`} width={38} height={38} className="project-detail-logo" />
             <div><h3>{project.name}</h3></div>
           </div>
-          <p className="project-short">{project.short}</p>
         </div>
 
         <div className="project-detail-body">
-          <div className="project-description-block">
-            <p>{project.description}</p>
-            <div className="project-signals" aria-label="Build details">
-              {project.signals.map((signal) => <span key={signal}>{signal}</span>)}
-            </div>
-          </div>
+          <p className="project-description">{project.description}</p>
           <ul className="project-highlights">
             {project.highlights.map((highlight) => (
-              <li key={highlight}><span><Check size={13} strokeWidth={2.6} /></span>{highlight}</li>
+              <li key={highlight}>
+                <span><Check size={13} strokeWidth={2.6} /></span>
+                <span className="project-highlight-copy"><FormattedProjectText text={highlight} /></span>
+              </li>
             ))}
           </ul>
         </div>
@@ -394,7 +404,7 @@ export default function ProjectShowcase() {
       id="work"
       ref={sectionRef}
       className="project-section scroll-driven-showcase scroll-mt-28 px-6 py-24 sm:px-14 md:px-20"
-      style={{ "--showcase-scroll-length": `${(FEATURED_PROJECTS.length - 1) * 55}svh` } as CSSProperties}
+      style={{ "--showcase-scroll-length": `${FEATURED_PROJECTS.length * 55}svh` } as CSSProperties}
     >
       <div className="showcase-sticky-stage mx-auto max-w-7xl">
         <div className="project-section-heading">
