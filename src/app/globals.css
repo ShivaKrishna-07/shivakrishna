@@ -3386,8 +3386,14 @@ body::-webkit-scrollbar-thumb {
 /* On touch widths, use compact selectors instead of compressed desktop rails. */
 @media (max-width: 900px) {
   .hero-section {
+    grid-template-columns: minmax(0, 1fr);
     min-height: calc(100svh - 96px);
     padding-inline: clamp(1rem, 5vw, 2.5rem);
+  }
+
+  .hero-inner {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-inner,
