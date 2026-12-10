@@ -250,13 +250,6 @@ function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[
 
   return (
     <div className="project-video-stage" ref={frameRef}>
-      <Image
-        className="project-video-poster"
-        src={project.screenshots[0].src}
-        alt={project.screenshots[0].alt}
-        fill
-        sizes="(max-width: 760px) 100vw, 62vw"
-      />
       <video
         ref={videoRef}
         className={`project-preview-video${videoReady ? " is-ready" : ""}`}
@@ -275,6 +268,7 @@ function ProjectVideoPreview({ project }: { project: (typeof FEATURED_PROJECTS)[
 
 export default function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [slideDirection, setSlideDirection] = useState(1);
   const [demoOpen, setDemoOpen] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
@@ -283,6 +277,7 @@ export default function ProjectShowcase() {
 
   const selectProject = (index: number) => {
     if (index < 0 || index >= FEATURED_PROJECTS.length) return;
+    if (index !== activeIndex) setSlideDirection(index > activeIndex ? 1 : -1);
     goToIndex(index);
   };
 
@@ -367,28 +362,28 @@ export default function ProjectShowcase() {
             </div>
           </aside>
 
-          <div
-            key={project.id}
-            className="project-panel"
-            id="project-panel"
-            role="tabpanel"
-            aria-labelledby={`project-tab-${project.id}`}
-            tabIndex={0}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
-              <button type="button" onClick={() => selectProject(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous project">
-                <ChevronLeft size={20} aria-hidden="true" />
+          <div className="project-mobile-deck" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+            {activeIndex > 0 && (
+              <button className="project-carousel-neighbor is-previous" type="button" onClick={() => selectProject(activeIndex - 1)} aria-label={`Previous project: ${FEATURED_PROJECTS[activeIndex - 1].name}`}>
+                <Image src={FEATURED_PROJECTS[activeIndex - 1].screenshots[0].src} alt="" fill sizes="35px" />
+                <span>{FEATURED_PROJECTS[activeIndex - 1].name}</span>
               </button>
-              <div aria-live="polite">
-                <strong>{project.name}</strong>
-                <span>0{activeIndex + 1} <i aria-hidden="true">/</i> 0{FEATURED_PROJECTS.length}</span>
-              </div>
-              <button type="button" onClick={() => selectProject(activeIndex + 1)} disabled={activeIndex === FEATURED_PROJECTS.length - 1} aria-label="Next project">
-                <ChevronRight size={20} aria-hidden="true" />
+            )}
+            {activeIndex < FEATURED_PROJECTS.length - 1 && (
+              <button className="project-carousel-neighbor is-next" type="button" onClick={() => selectProject(activeIndex + 1)} aria-label={`Next project: ${FEATURED_PROJECTS[activeIndex + 1].name}`}>
+                <Image src={FEATURED_PROJECTS[activeIndex + 1].screenshots[0].src} alt="" fill sizes="35px" />
+                <span>{FEATURED_PROJECTS[activeIndex + 1].name}</span>
               </button>
-            </div>
+            )}
+            <div
+              key={project.id}
+              className="project-panel"
+              id="project-panel"
+              role="tabpanel"
+              aria-labelledby={`project-tab-${project.id}`}
+              tabIndex={0}
+              style={{ "--carousel-offset": `${slideDirection * 22}px` } as CSSProperties}
+            >
             <div className="project-preview-column">
               <div className="project-preview">
                 <div className="project-preview-toolbar">
@@ -397,6 +392,14 @@ export default function ProjectShowcase() {
                     <Image src={project.logo} alt="" width={19} height={19} />
                     <span>{project.name}</span>
                   </span>
+                </div>
+                <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
+                  <button type="button" onClick={() => selectProject(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous project">
+                    <ChevronLeft size={21} aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => selectProject(activeIndex + 1)} disabled={activeIndex === FEATURED_PROJECTS.length - 1} aria-label="Next project">
+                    <ChevronRight size={21} aria-hidden="true" />
+                  </button>
                 </div>
                 <ProjectVideoPreview key={project.id} project={project} />
               </div>
@@ -436,6 +439,7 @@ export default function ProjectShowcase() {
                 </ul>
               </div>
 
+            </div>
             </div>
           </div>
         </div>

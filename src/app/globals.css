@@ -3887,6 +3887,14 @@ body::-webkit-scrollbar-thumb {
   display: none;
 }
 
+.project-mobile-deck {
+  display: contents;
+}
+
+.project-carousel-neighbor {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .hero-section {
     display: grid;
@@ -3947,6 +3955,12 @@ body::-webkit-scrollbar-thumb {
 
   .project-rail {
     display: none;
+  }
+
+  .project-mobile-deck {
+    position: relative;
+    display: block;
+    min-width: 0;
   }
 
   .project-mobile-carousel-controls {
@@ -4134,6 +4148,207 @@ body::-webkit-scrollbar-thumb {
 
   .experience-timeline-card {
     padding: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Layer the neighboring project cards behind the active slide. */
+  .project-mobile-deck {
+    position: relative;
+    min-width: 0;
+    isolation: isolate;
+    padding-block: 0.35rem;
+    touch-action: pan-y;
+  }
+
+  .project-carousel-neighbor {
+    position: absolute;
+    z-index: 0;
+    top: 1rem;
+    bottom: 1rem;
+    display: block;
+    width: 100%;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid hsl(var(--border));
+    border-radius: 18px;
+    background: hsl(var(--muted));
+    color: hsl(var(--foreground));
+    transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 260ms ease;
+    cursor: pointer;
+  }
+
+  .project-carousel-neighbor img {
+    object-fit: cover;
+    filter: brightness(0.55) saturate(0.75);
+  }
+
+  .project-carousel-neighbor::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 45%, hsl(var(--background) / 0.82));
+    content: "";
+  }
+
+  .project-carousel-neighbor span {
+    position: absolute;
+    z-index: 1;
+    right: 0.6rem;
+    bottom: 0.75rem;
+    left: 0.6rem;
+    overflow: hidden;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-carousel-neighbor.is-previous {
+    transform: translateX(-13px) scale(0.975);
+  }
+
+  .project-carousel-neighbor.is-next {
+    transform: translateX(13px) scale(0.975);
+  }
+
+  .project-panel {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 34px);
+    margin-inline: auto;
+  }
+
+  .project-workbench.scroll-driven-workbench .project-panel {
+    animation: mobile-project-arrive 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .project-preview {
+    position: relative;
+    overflow: visible;
+  }
+
+  .project-mobile-carousel-controls {
+    position: absolute;
+    z-index: 5;
+    top: 55%;
+    right: -1.12rem;
+    left: -1.12rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .project-mobile-carousel-controls > button {
+    display: grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: none;
+    place-items: center;
+    border: 1px solid hsl(var(--foreground) / 0.16);
+    border-radius: 50%;
+    background: hsl(var(--background) / 0.9);
+    color: hsl(var(--foreground));
+    box-shadow: 0 5px 18px rgb(0 0 0 / 0.28);
+    backdrop-filter: blur(10px);
+    pointer-events: auto;
+    transition: opacity 180ms ease, transform 180ms ease, border-color 180ms ease;
+  }
+
+  .project-mobile-carousel-controls > button:not(:disabled):active {
+    transform: scale(0.92);
+  }
+
+  .project-mobile-carousel-controls > button:disabled {
+    opacity: 0.36;
+  }
+
+  .project-video-stage {
+    border-radius: 0 0 12px 12px;
+    background: #050607;
+  }
+
+  .project-preview-video {
+    object-fit: contain;
+  }
+
+  .experience-timeline-logo-frame {
+    display: grid;
+    width: 2.7rem;
+    height: 2.7rem;
+    flex: 0 0 2.7rem;
+    place-items: center;
+    padding: 0.3rem;
+    overflow: hidden;
+    border: 1px solid hsl(var(--foreground) / 0.12);
+    border-radius: 12px;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
+  .experience-timeline-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .experience-timeline-heading {
+    align-items: center;
+  }
+}
+
+@keyframes mobile-project-arrive {
+  from {
+    opacity: 0.7;
+    transform: translateX(var(--carousel-offset, 22px)) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section .hero-inner,
+  .hero-section .hero-copy,
+  .hero-section .hero-copy h1,
+  .hero-section .hero-intro,
+  .hero-section .hero-disciplines,
+  .hero-section .hero-actions,
+  .hero-section .hero-tech-ribbon {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  .hero-section .hero-copy {
+    position: relative;
+    z-index: 2;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-section .hero-disciplines,
+  .hero-section .hero-actions {
+    display: flex !important;
+  }
+
+  .hero-section .hero-tech-ribbon {
+    display: block !important;
+  }
+
+  .hero-section .hero-copy h1 {
+    color: hsl(var(--foreground)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-panel {
+    animation-duration: 0.01ms !important;
   }
 }
 

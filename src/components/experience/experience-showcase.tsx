@@ -139,8 +139,8 @@ export default function ExperienceShowcase() {
               <span className="experience-timeline-marker" aria-hidden="true" />
               <article className="experience-timeline-card">
                 <div className="experience-timeline-heading">
-                  <span className="experience-logo-frame">
-                    <Image src={role.logo} alt="" width={38} height={38} className="experience-company-logo" />
+                  <span className="experience-timeline-logo-frame">
+                    <Image src={role.logo} alt="" width={38} height={38} className="experience-timeline-logo" />
                   </span>
                   <div>
                     <h3>{role.title}</h3>
