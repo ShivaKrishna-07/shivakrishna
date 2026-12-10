@@ -4379,9 +4379,10 @@ body::-webkit-scrollbar-thumb {
     z-index: 0;
     top: 0.3rem;
     bottom: 0.3rem;
-    left: 32px;
+    left: 50%;
     display: grid;
     width: calc(100% - 64px);
+    box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     margin: 0;
@@ -4395,11 +4396,11 @@ body::-webkit-scrollbar-thumb {
   }
 
   .project-panel-neighbor.is-previous {
-    transform: translateX(-32px) scale(0.985);
+    transform: translateX(calc(-50% - 32px)) scale(0.985);
   }
 
   .project-panel-neighbor.is-next {
-    transform: translateX(32px) scale(0.985);
+    transform: translateX(calc(-50% + 32px)) scale(0.985);
   }
 
   .project-workbench.scroll-driven-workbench .project-panel:not(.project-panel-neighbor) {
@@ -4407,9 +4408,10 @@ body::-webkit-scrollbar-thumb {
     position: relative;
     z-index: 2;
     width: calc(100% - 64px);
+    box-sizing: border-box;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
-    margin: 0;
+    margin-inline: auto;
     padding: 0.75rem;
     overflow: visible;
     border: 1px solid hsl(var(--border));
