@@ -132,6 +132,29 @@ export default function ExperienceShowcase() {
             </AnimatePresence>
           </div>
         </div>
+
+        <ol className="experience-mobile-timeline" aria-label="Work experience timeline">
+          {EXPERIENCE.map((role) => (
+            <li className="experience-timeline-item" key={role.id}>
+              <span className="experience-timeline-marker" aria-hidden="true" />
+              <article className="experience-timeline-card">
+                <div className="experience-timeline-heading">
+                  <span className="experience-logo-frame">
+                    <Image src={role.logo} alt="" width={38} height={38} className="experience-company-logo" />
+                  </span>
+                  <div>
+                    <h3>{role.title}</h3>
+                    <a href={role.href} target="_blank" rel="noopener noreferrer">{role.company}<ArrowUpRight size={13} aria-hidden="true" /></a>
+                  </div>
+                </div>
+                <p className="experience-timeline-dates">{role.dates.start}<span aria-hidden="true">·</span>{role.dates.end}</p>
+                <ul>
+                  {role.highlights.map((highlight) => <li key={highlight}><Check size={14} aria-hidden="true" />{highlight}</li>)}
+                </ul>
+              </article>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

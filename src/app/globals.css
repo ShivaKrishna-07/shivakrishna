@@ -3881,6 +3881,262 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
+/* Mobile interaction layouts: hero first, swipeable work cards, career timeline. */
+.project-mobile-carousel-controls,
+.experience-mobile-timeline {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    display: grid;
+    min-height: calc(100svh - 110px);
+    align-content: start;
+    padding-top: clamp(2rem, 7svh, 3.25rem);
+    padding-bottom: 2rem;
+  }
+
+  .hero-inner,
+  .hero-copy {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+
+  .hero-copy h1,
+  .hero-intro,
+  .hero-disciplines,
+  .hero-actions,
+  .hero-tech-ribbon {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 9vw, 3.15rem);
+    line-height: 1.02;
+    overflow-wrap: normal;
+    text-wrap: balance;
+  }
+
+  .hero-intro {
+    margin-top: 1rem;
+  }
+
+  .hero-disciplines {
+    flex-direction: row;
+    margin-top: 1rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.1rem;
+  }
+
+  .hero-primary-action,
+  .hero-resume-action {
+    min-height: 42px;
+    padding-inline: 0.85rem;
+    font-size: 0.72rem;
+  }
+
+  .hero-tech-ribbon {
+    margin-top: 1.6rem;
+  }
+
+  .project-rail {
+    display: none;
+  }
+
+  .project-mobile-carousel-controls {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.2rem 0.1rem 0.8rem;
+  }
+
+  .project-mobile-carousel-controls > button {
+    display: grid;
+    width: 2.55rem;
+    height: 2.55rem;
+    flex: none;
+    place-items: center;
+    border: 1px solid hsl(var(--border));
+    border-radius: 50%;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  .project-mobile-carousel-controls > button:disabled {
+    opacity: 0.36;
+  }
+
+  .project-mobile-carousel-controls > div {
+    display: grid;
+    min-width: 0;
+    gap: 0.15rem;
+    text-align: center;
+  }
+
+  .project-mobile-carousel-controls strong {
+    overflow: hidden;
+    font-size: 0.86rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-mobile-carousel-controls span {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.62rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.1em;
+  }
+
+  .project-mobile-carousel-controls i {
+    padding-inline: 0.25rem;
+    color: hsl(var(--accent));
+    font-style: normal;
+  }
+
+  .project-panel {
+    touch-action: pan-y;
+  }
+
+  .project-workbench.scroll-driven-workbench .project-panel {
+    animation: showcase-tab-arrive 300ms ease both;
+  }
+
+  .experience-workbench {
+    display: none;
+  }
+
+  .experience-mobile-timeline {
+    position: relative;
+    display: grid;
+    gap: 1.15rem;
+    margin: 0;
+    padding: 0 0 0 1.15rem;
+    list-style: none;
+  }
+
+  .experience-mobile-timeline::before {
+    position: absolute;
+    top: 0.8rem;
+    bottom: 0.8rem;
+    left: 0.32rem;
+    width: 1px;
+    background: linear-gradient(hsl(var(--accent) / 0.8), hsl(var(--accent) / 0.12));
+    content: "";
+  }
+
+  .experience-timeline-item {
+    position: relative;
+    min-width: 0;
+  }
+
+  .experience-timeline-marker {
+    position: absolute;
+    top: 1.2rem;
+    left: -1.15rem;
+    width: 0.68rem;
+    height: 0.68rem;
+    border: 2px solid hsl(var(--accent));
+    border-radius: 50%;
+    background: hsl(var(--background));
+    box-shadow: 0 0 0 4px hsl(var(--background));
+  }
+
+  .experience-timeline-card {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: 16px;
+    background: hsl(var(--muted) / 0.24);
+  }
+
+  .experience-timeline-heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .experience-timeline-heading > div {
+    min-width: 0;
+  }
+
+  .experience-timeline-heading h3 {
+    color: hsl(var(--foreground));
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .experience-timeline-heading a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    margin-top: 0.2rem;
+    color: hsl(var(--muted-foreground));
+    font-size: 0.74rem;
+    text-decoration: none;
+  }
+
+  .experience-timeline-heading a svg {
+    color: hsl(var(--accent));
+  }
+
+  .experience-timeline-dates {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.65rem;
+    color: hsl(var(--accent));
+    font-size: 0.67rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .experience-timeline-card > ul {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.7rem;
+  }
+
+  .experience-timeline-card > ul > li {
+    display: grid;
+    grid-template-columns: 1rem minmax(0, 1fr);
+    align-items: start;
+    gap: 0.45rem;
+    color: hsl(var(--foreground) / 0.84);
+    font-size: 0.74rem;
+    line-height: 1.5;
+  }
+
+  .experience-timeline-card > ul svg {
+    margin-top: 0.12rem;
+    color: hsl(var(--accent));
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-actions {
+    gap: 0.45rem;
+  }
+
+  .hero-primary-action,
+  .hero-resume-action {
+    padding-inline: 0.65rem;
+    font-size: 0.67rem;
+  }
+
+  .experience-timeline-card {
+    padding: 0.8rem;
+  }
+}
+
 html,
 body {
   max-width: 100%;

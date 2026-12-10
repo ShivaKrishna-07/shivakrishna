@@ -140,12 +140,6 @@ export default function Navbar({ routes }: NavbarProps) {
           >
             Resume <span aria-hidden="true">↗</span>
           </a>
-          <a className="site-header-social" href="https://github.com/ShivaKrishna-07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-            <Image src="/logos/github.svg" width={20} height={20} alt="" />
-          </a>
-          <a className="site-header-social" href="https://www.linkedin.com/in/shivaaa07/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-            <Image src="/logos/linkedin.svg" width={20} height={20} alt="" />
-          </a>
           <div className="site-profiles" ref={profilesRef}>
             <button
               className="site-header-profiles-trigger"

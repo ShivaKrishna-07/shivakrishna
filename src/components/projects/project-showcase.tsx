@@ -8,6 +8,8 @@ import {
 } from "framer-motion";
 import {
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
   Check,
   Maximize2,
   Pause,
@@ -20,6 +22,7 @@ import {
   type CSSProperties,
   type ChangeEvent,
   type KeyboardEvent,
+  type TouchEvent,
   useCallback,
   useEffect,
   useRef,
@@ -274,11 +277,29 @@ export default function ProjectShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [demoOpen, setDemoOpen] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const project = FEATURED_PROJECTS[activeIndex];
   const { sectionRef, goToIndex } = useScrollDrivenTabs(FEATURED_PROJECTS.length, setActiveIndex);
 
   const selectProject = (index: number) => {
+    if (index < 0 || index >= FEATURED_PROJECTS.length) return;
     goToIndex(index);
+  };
+
+  const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY };
+  };
+
+  const handleTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 48 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.25) return;
+    selectProject(activeIndex + (deltaX < 0 ? 1 : -1));
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -353,7 +374,21 @@ export default function ProjectShowcase() {
             role="tabpanel"
             aria-labelledby={`project-tab-${project.id}`}
             tabIndex={0}
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
           >
+            <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
+              <button type="button" onClick={() => selectProject(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous project">
+                <ChevronLeft size={20} aria-hidden="true" />
+              </button>
+              <div aria-live="polite">
+                <strong>{project.name}</strong>
+                <span>0{activeIndex + 1} <i aria-hidden="true">/</i> 0{FEATURED_PROJECTS.length}</span>
+              </div>
+              <button type="button" onClick={() => selectProject(activeIndex + 1)} disabled={activeIndex === FEATURED_PROJECTS.length - 1} aria-label="Next project">
+                <ChevronRight size={20} aria-hidden="true" />
+              </button>
+            </div>
             <div className="project-preview-column">
               <div className="project-preview">
                 <div className="project-preview-toolbar">
