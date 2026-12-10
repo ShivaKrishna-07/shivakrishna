@@ -6,7 +6,7 @@ export const SKILLS_DATA: SkillsShowcaseProps["skills"] = [
     skills: [
       { name: "OpenAI", logo: "/logos/openai.svg" },
       { name: "Claude Code", logo: "/logos/claude.svg" },
-      { name: "Gemini API", logo: "/logos/gemini.svg" },
+      { name: "Gemini", logo: "/logos/gemini.svg" },
       { name: "LangChain", logo: "/logos/langchain.svg" },
       { name: "MCP", logo: "/logos/mcp-light.svg" },
       { name: "LangGraph", logo: "/logos/langgraph.svg" },

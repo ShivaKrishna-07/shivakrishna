@@ -81,7 +81,23 @@ export default function Navbar({ routes }: NavbarProps) {
   return (
     <header className="site-header">
       <div className="site-header-inner">
-        <Link className="site-wordmark" href="#home" aria-label="Shiva Krishna, home">
+        <Link
+          className="site-wordmark"
+          href="#home"
+          aria-label="Shiva Krishna, home"
+          onClick={(event) => {
+            event.preventDefault();
+            setActiveHref("#home");
+            setProfilesOpen(false);
+            if (window.location.hash !== "#home") {
+              window.history.pushState(null, "", "#home");
+            }
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+            });
+          }}
+        >
           <span className="site-wordmark-mark" aria-hidden="true">
             <Image src="/brand-mark.svg" width={30} height={30} alt="" />
           </span>

@@ -44,7 +44,7 @@ export default function ExperienceShowcase() {
           style={{ "--showcase-progress": `${activeIndex / Math.max(1, EXPERIENCE.length - 1)}` } as CSSProperties}
         >
           <aside className="experience-rail" aria-label="Experience history">
-            <div className="experience-tabs" role="tablist" aria-label="Choose an experience" aria-orientation="vertical">
+            <div className="experience-tabs" role="tablist" aria-label="Choose an experience">
               {EXPERIENCE.map((role, index) => (
                 <button
                   key={role.id}

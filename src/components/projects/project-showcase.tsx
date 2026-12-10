@@ -319,7 +319,7 @@ export default function ProjectShowcase() {
               <span>WORK INDEX</span>
               <span>04</span>
             </div>
-            <div className="project-tabs" role="tablist" aria-label="Select a featured build" aria-orientation="vertical">
+            <div className="project-tabs" role="tablist" aria-label="Select a featured build">
               {FEATURED_PROJECTS.map((item, index) => (
                 <button
                   key={item.id}
