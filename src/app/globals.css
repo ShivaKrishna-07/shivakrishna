@@ -4367,33 +4367,35 @@ body::-webkit-scrollbar-thumb {
   .project-mobile-deck {
     width: 100%;
     padding-block: 0.3rem;
+    overflow: visible;
   }
 
   .project-carousel-neighbor {
     top: 0.65rem;
     bottom: 0.65rem;
-    width: calc(100% - 12px);
-    border-color: hsl(var(--border));
+    left: 24px;
+    width: calc(100% - 48px);
+    border-color: hsl(var(--foreground) / 0.14);
     border-radius: 20px;
-    background: #151515;
-    box-shadow: 0 12px 30px rgb(0 0 0 / 0.32);
+    background: linear-gradient(145deg, #1b1d1e, #141516 70%);
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.38), inset 0 1px rgb(255 255 255 / 0.035);
   }
 
   .project-carousel-neighbor::after {
-    background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.62));
+    background: linear-gradient(145deg, rgb(36 40 41 / 0.55), transparent 62%);
   }
 
   .project-carousel-neighbor.is-previous {
-    transform: translateX(-7px) scale(0.985);
+    transform: translateX(-34px) scale(0.985);
   }
 
   .project-carousel-neighbor.is-next {
-    transform: translateX(7px) scale(0.985);
+    transform: translateX(34px) scale(0.985);
   }
 
   .project-workbench.scroll-driven-workbench .project-panel {
     display: grid;
-    width: 100%;
+    width: calc(100% - 48px);
     grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     margin: 0;
@@ -4447,6 +4449,10 @@ body::-webkit-scrollbar-thumb {
     background: #111;
     box-shadow: 0 4px 14px rgb(0 0 0 / 0.4);
     backdrop-filter: none;
+  }
+
+  .project-mobile-carousel-controls > button:first-child:last-child {
+    margin-inline: auto;
   }
 
   .project-details {

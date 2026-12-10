@@ -276,9 +276,13 @@ export default function ProjectShowcase() {
   const { sectionRef, goToIndex } = useScrollDrivenTabs(FEATURED_PROJECTS.length, setActiveIndex);
 
   const selectProject = (index: number) => {
-    if (index < 0 || index >= FEATURED_PROJECTS.length) return;
-    if (index !== activeIndex) setSlideDirection(index > activeIndex ? 1 : -1);
-    goToIndex(index);
+    const nextIndex = (index + FEATURED_PROJECTS.length) % FEATURED_PROJECTS.length;
+    if (nextIndex !== activeIndex) {
+      const wrappedForward = activeIndex === FEATURED_PROJECTS.length - 1 && nextIndex === 0;
+      const wrappedBackward = activeIndex === 0 && nextIndex === FEATURED_PROJECTS.length - 1;
+      setSlideDirection(wrappedForward ? 1 : wrappedBackward ? -1 : nextIndex > activeIndex ? 1 : -1);
+    }
+    goToIndex(nextIndex);
   };
 
   const handleTouchStart = (event: TouchEvent<HTMLDivElement>) => {
@@ -363,16 +367,12 @@ export default function ProjectShowcase() {
           </aside>
 
           <div className="project-mobile-deck" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
-            {activeIndex > 0 && (
-              <button className="project-carousel-neighbor is-previous" type="button" onClick={() => selectProject(activeIndex - 1)} aria-label={`Previous project: ${FEATURED_PROJECTS[activeIndex - 1].name}`}>
-                <span>{FEATURED_PROJECTS[activeIndex - 1].name}</span>
-              </button>
-            )}
-            {activeIndex < FEATURED_PROJECTS.length - 1 && (
-              <button className="project-carousel-neighbor is-next" type="button" onClick={() => selectProject(activeIndex + 1)} aria-label={`Next project: ${FEATURED_PROJECTS[activeIndex + 1].name}`}>
-                <span>{FEATURED_PROJECTS[activeIndex + 1].name}</span>
-              </button>
-            )}
+            <button className="project-carousel-neighbor is-previous" type="button" onClick={() => selectProject(activeIndex - 1)} aria-label={`Previous project: ${FEATURED_PROJECTS[(activeIndex + FEATURED_PROJECTS.length - 1) % FEATURED_PROJECTS.length].name}`}>
+              <span>{FEATURED_PROJECTS[(activeIndex + FEATURED_PROJECTS.length - 1) % FEATURED_PROJECTS.length].name}</span>
+            </button>
+            <button className="project-carousel-neighbor is-next" type="button" onClick={() => selectProject(activeIndex + 1)} aria-label={`Next project: ${FEATURED_PROJECTS[(activeIndex + 1) % FEATURED_PROJECTS.length].name}`}>
+              <span>{FEATURED_PROJECTS[(activeIndex + 1) % FEATURED_PROJECTS.length].name}</span>
+            </button>
             <div
               key={project.id}
               className="project-panel"
@@ -392,16 +392,12 @@ export default function ProjectShowcase() {
                   </span>
                 </div>
                 <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
-                  {activeIndex > 0 && (
-                    <button type="button" onClick={() => selectProject(activeIndex - 1)} aria-label="Previous project">
-                      <ChevronLeft size={21} aria-hidden="true" />
-                    </button>
-                  )}
-                  {activeIndex < FEATURED_PROJECTS.length - 1 && (
-                    <button type="button" onClick={() => selectProject(activeIndex + 1)} aria-label="Next project">
-                      <ChevronRight size={21} aria-hidden="true" />
-                    </button>
-                  )}
+                  <button type="button" onClick={() => selectProject(activeIndex - 1)} aria-label="Previous project">
+                    <ChevronLeft size={21} aria-hidden="true" />
+                  </button>
+                  <button type="button" onClick={() => selectProject(activeIndex + 1)} aria-label="Next project">
+                    <ChevronRight size={21} aria-hidden="true" />
+                  </button>
                 </div>
                 <ProjectVideoPreview key={project.id} project={project} />
               </div>
