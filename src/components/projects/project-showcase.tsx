@@ -27,6 +27,7 @@ import {
 } from "react";
 
 import { FEATURED_PROJECTS } from "@/data/projects";
+import { useScrollDrivenTabs } from "@/hooks/use-scroll-driven-tabs";
 
 function formatTime(time: number) {
   if (!Number.isFinite(time)) return "0:00";
@@ -274,9 +275,10 @@ export default function ProjectShowcase() {
   const [demoOpen, setDemoOpen] = useState(false);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const project = FEATURED_PROJECTS[activeIndex];
+  const { sectionRef, goToIndex } = useScrollDrivenTabs(FEATURED_PROJECTS.length, setActiveIndex);
 
   const selectProject = (index: number) => {
-    setActiveIndex(index);
+    goToIndex(index);
   };
 
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -294,8 +296,13 @@ export default function ProjectShowcase() {
   };
 
   return (
-    <section id="work" className="project-section scroll-mt-28 px-6 py-24 sm:px-14 md:px-20">
-      <div className="mx-auto max-w-7xl">
+    <section
+      id="work"
+      ref={sectionRef}
+      className="project-section scroll-driven-showcase scroll-mt-28 px-6 py-24 sm:px-14 md:px-20"
+      style={{ "--showcase-scroll-length": `${(FEATURED_PROJECTS.length - 1) * 55}svh` } as CSSProperties}
+    >
+      <div className="showcase-sticky-stage mx-auto max-w-7xl">
         <div className="project-section-heading">
           <div>
             <p className="project-kicker">SELECTED WORK</p>
@@ -303,7 +310,10 @@ export default function ProjectShowcase() {
           </div>
         </div>
 
-        <div className="project-workbench">
+        <div
+          className="project-workbench scroll-driven-workbench"
+          style={{ "--showcase-progress": `${activeIndex / Math.max(1, FEATURED_PROJECTS.length - 1)}` } as CSSProperties}
+        >
           <aside className="project-rail" aria-label="Selected work">
             <div className="project-rail-top">
               <span>WORK INDEX</span>

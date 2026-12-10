@@ -3,28 +3,35 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
-import { type KeyboardEvent, useRef, useState } from "react";
+import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
 
 import { EXPERIENCE } from "@/data/experience";
+import { useScrollDrivenTabs } from "@/hooks/use-scroll-driven-tabs";
 
 export default function ExperienceShowcase() {
   const [activeId, setActiveId] = useState(EXPERIENCE[0].id);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const activeIndex = EXPERIENCE.findIndex(({ id }) => id === activeId);
   const active = EXPERIENCE[activeIndex] ?? EXPERIENCE[0];
+  const { sectionRef, goToIndex } = useScrollDrivenTabs(EXPERIENCE.length, (index) => setActiveId(EXPERIENCE[index].id));
   const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index;
     if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % EXPERIENCE.length;
     else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + EXPERIENCE.length) % EXPERIENCE.length;
     else return;
     event.preventDefault();
-    setActiveId(EXPERIENCE[nextIndex].id);
+    goToIndex(nextIndex);
     tabRefs.current[nextIndex]?.focus();
   };
 
   return (
-    <section id="experience" className="experience-section scroll-mt-28 px-6 py-24 sm:px-14 md:px-20">
-      <div className="mx-auto max-w-7xl">
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="experience-section scroll-driven-showcase scroll-mt-28 px-6 py-24 sm:px-14 md:px-20"
+      style={{ "--showcase-scroll-length": `${(EXPERIENCE.length - 1) * 55}svh` } as CSSProperties}
+    >
+      <div className="showcase-sticky-stage mx-auto max-w-7xl">
         <div className="experience-heading">
           <div>
             <p className="project-kicker">CAREER NOTES</p>
@@ -32,7 +39,10 @@ export default function ExperienceShowcase() {
           </div>
         </div>
 
-        <div className="experience-workbench">
+        <div
+          className="experience-workbench scroll-driven-workbench"
+          style={{ "--showcase-progress": `${activeIndex / Math.max(1, EXPERIENCE.length - 1)}` } as CSSProperties}
+        >
           <aside className="experience-rail" aria-label="Experience history">
             <div className="experience-tabs" role="tablist" aria-label="Choose an experience" aria-orientation="vertical">
               {EXPERIENCE.map((role, index) => (
@@ -46,7 +56,7 @@ export default function ExperienceShowcase() {
                   aria-controls="experience-panel"
                   tabIndex={activeId === role.id ? 0 : -1}
                   className={`experience-tab${activeId === role.id ? " is-active" : ""}`}
-                  onClick={() => setActiveId(role.id)}
+                  onClick={() => goToIndex(index)}
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                 >
                   <span className="experience-logo-frame">

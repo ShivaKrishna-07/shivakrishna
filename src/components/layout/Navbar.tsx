@@ -2,7 +2,16 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+const profileLinks = [
+  { title: "GitHub", href: "https://github.com/ShivaKrishna-07", logo: "/logos/github.svg" },
+  { title: "LinkedIn", href: "https://www.linkedin.com/in/shivaaa07/", logo: "/logos/linkedin.svg" },
+  { title: "LeetCode", href: "https://leetcode.com/u/shiva__7/", logo: "/logos/leetcode-official.svg" },
+  { title: "GeeksforGeeks", href: "https://www.geeksforgeeks.org/user/shiva__07/", logo: "/logos/geeksforgeeks.svg" },
+  { title: "X", href: "https://x.com/shiva_123_", logo: "/logos/x.svg" },
+];
 
 export type NavbarRoute = {
   title: string;
@@ -17,6 +26,8 @@ export interface NavbarProps {
 
 export default function Navbar({ routes }: NavbarProps) {
   const [activeHref, setActiveHref] = useState("#home");
+  const [profilesOpen, setProfilesOpen] = useState(false);
+  const profilesRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const sectionIds = routes.map(({ href }) => href.replace(/^#/, ""));
@@ -50,6 +61,22 @@ export default function Navbar({ routes }: NavbarProps) {
       window.removeEventListener("hashchange", syncFromHash);
     };
   }, [routes]);
+
+  useEffect(() => {
+    if (!profilesOpen) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (!profilesRef.current?.contains(event.target as Node)) setProfilesOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfilesOpen(false);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [profilesOpen]);
 
   return (
     <header className="site-header">
@@ -103,6 +130,36 @@ export default function Navbar({ routes }: NavbarProps) {
           <a className="site-header-social" href="https://www.linkedin.com/in/shivaaa07/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
             <Image src="/logos/linkedin.svg" width={20} height={20} alt="" />
           </a>
+          <div className="site-profiles" ref={profilesRef}>
+            <button
+              className="site-header-profiles-trigger"
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={profilesOpen}
+              onClick={() => setProfilesOpen((open) => !open)}
+            >
+              Profiles <ChevronDown size={14} aria-hidden="true" />
+            </button>
+            {profilesOpen && (
+              <div className="site-profiles-menu" role="menu" aria-label="Find me online">
+                <p>Find me online</p>
+                {profileLinks.map((profile) => (
+                  <a
+                    key={profile.title}
+                    href={profile.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    role="menuitem"
+                    onClick={() => setProfilesOpen(false)}
+                  >
+                    <Image src={profile.logo} width={19} height={19} alt="" />
+                    <span>{profile.title}</span>
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </header>
