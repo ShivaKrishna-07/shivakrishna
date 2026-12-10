@@ -4352,6 +4352,112 @@ body::-webkit-scrollbar-thumb {
   }
 }
 
+/* Let the mobile project carousel use the whole section, with opaque cards. */
+@media (max-width: 640px) {
+  .project-workbench.scroll-driven-workbench {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .project-mobile-deck {
+    width: 100%;
+    padding-block: 0.3rem;
+  }
+
+  .project-carousel-neighbor {
+    top: 0.65rem;
+    bottom: 0.65rem;
+    width: calc(100% - 12px);
+    border-color: hsl(var(--border));
+    border-radius: 20px;
+    background: #151515;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.32);
+  }
+
+  .project-carousel-neighbor::after {
+    background: linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.62));
+  }
+
+  .project-carousel-neighbor.is-previous {
+    transform: translateX(-7px) scale(0.985);
+  }
+
+  .project-carousel-neighbor.is-next {
+    transform: translateX(7px) scale(0.985);
+  }
+
+  .project-workbench.scroll-driven-workbench .project-panel {
+    display: grid;
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+    margin: 0;
+    padding: 0.75rem;
+    overflow: visible;
+    border: 1px solid hsl(var(--border));
+    border-radius: 20px;
+    background: #111;
+    box-shadow: 0 18px 44px rgb(0 0 0 / 0.3);
+    animation: mobile-project-arrive 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .project-preview-column,
+  .project-preview,
+  .project-details {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .project-preview {
+    overflow: visible;
+    border-radius: 14px;
+  }
+
+  .project-preview-toolbar {
+    min-height: 36px;
+    border-radius: 13px 13px 0 0;
+  }
+
+  .project-video-stage {
+    aspect-ratio: 16 / 9;
+    border-radius: 0 0 13px 13px;
+    background: #050607;
+  }
+
+  .project-preview-video {
+    object-fit: contain;
+    background: #050607;
+  }
+
+  .project-mobile-carousel-controls {
+    top: calc(36px + (100% - 36px) / 2);
+    right: 0.55rem;
+    left: 0.55rem;
+  }
+
+  .project-mobile-carousel-controls > button {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-color: rgb(255 255 255 / 0.22);
+    background: #111;
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.4);
+    backdrop-filter: none;
+  }
+
+  .project-details {
+    padding: 0.2rem 0.1rem 0.1rem;
+  }
+
+  .project-action-row {
+    margin-top: 0.85rem;
+  }
+}
+
 html,
 body {
   max-width: 100%;

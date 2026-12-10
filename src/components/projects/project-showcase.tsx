@@ -365,13 +365,11 @@ export default function ProjectShowcase() {
           <div className="project-mobile-deck" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
             {activeIndex > 0 && (
               <button className="project-carousel-neighbor is-previous" type="button" onClick={() => selectProject(activeIndex - 1)} aria-label={`Previous project: ${FEATURED_PROJECTS[activeIndex - 1].name}`}>
-                <Image src={FEATURED_PROJECTS[activeIndex - 1].screenshots[0].src} alt="" fill sizes="35px" />
                 <span>{FEATURED_PROJECTS[activeIndex - 1].name}</span>
               </button>
             )}
             {activeIndex < FEATURED_PROJECTS.length - 1 && (
               <button className="project-carousel-neighbor is-next" type="button" onClick={() => selectProject(activeIndex + 1)} aria-label={`Next project: ${FEATURED_PROJECTS[activeIndex + 1].name}`}>
-                <Image src={FEATURED_PROJECTS[activeIndex + 1].screenshots[0].src} alt="" fill sizes="35px" />
                 <span>{FEATURED_PROJECTS[activeIndex + 1].name}</span>
               </button>
             )}
@@ -394,12 +392,16 @@ export default function ProjectShowcase() {
                   </span>
                 </div>
                 <div className="project-mobile-carousel-controls" aria-label="Project carousel controls">
-                  <button type="button" onClick={() => selectProject(activeIndex - 1)} disabled={activeIndex === 0} aria-label="Previous project">
-                    <ChevronLeft size={21} aria-hidden="true" />
-                  </button>
-                  <button type="button" onClick={() => selectProject(activeIndex + 1)} disabled={activeIndex === FEATURED_PROJECTS.length - 1} aria-label="Next project">
-                    <ChevronRight size={21} aria-hidden="true" />
-                  </button>
+                  {activeIndex > 0 && (
+                    <button type="button" onClick={() => selectProject(activeIndex - 1)} aria-label="Previous project">
+                      <ChevronLeft size={21} aria-hidden="true" />
+                    </button>
+                  )}
+                  {activeIndex < FEATURED_PROJECTS.length - 1 && (
+                    <button type="button" onClick={() => selectProject(activeIndex + 1)} aria-label="Next project">
+                      <ChevronRight size={21} aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
                 <ProjectVideoPreview key={project.id} project={project} />
               </div>
