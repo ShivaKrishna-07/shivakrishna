@@ -4452,8 +4452,8 @@ body::-webkit-scrollbar-thumb {
 
   .project-mobile-carousel-controls {
     top: 50%;
-    right: -1.15rem;
-    left: -1.15rem;
+    right: -2.25rem;
+    left: -2.25rem;
     transform: translateY(-50%);
   }
 
